@@ -1,9 +1,7 @@
-# ThinkMath · Backlog de ideias
+# Think Math · Backlog de ideias
 
-Estas notas servem de ponto de partida para as explorações em vídeo. Uma mesma pergunta pode levar a vários episódios.
+Ideias e materiais preparatórios para futuros vídeos da playlist, reunidos aqui enquanto aguardam gravação.
 
 | Pasta | Conteúdo | Leitura | Fonte |
 | --- | --- | --- | --- |
-| [Sete problemas de desigualdades](sete_desigualdades/) | Médias aritmética e geométrica, polinômios, frações e problemas de máximo e mínimo. | [PDF · 13 páginas](sete_desigualdades/sete_desigualdades.pdf) | [LaTeX](sete_desigualdades/sete_desigualdades.tex) |
-
-[Voltar ao índice da série](../README.md)
+| [sete_desigualdades](sete_desigualdades/) | Médias aritmética e geométrica, polinômios, frações e problemas de máximo e mínimo. | [PDF](sete_desigualdades/sete_desigualdades.pdf) | [LaTeX](sete_desigualdades/sete_desigualdades.tex) |
