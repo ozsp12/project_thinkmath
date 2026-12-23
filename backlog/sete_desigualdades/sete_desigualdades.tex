@@ -1,0 +1,384 @@
+% Compilar com XeLaTeX (duas vezes) ou Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=16pt]{geometry}
+\usepackage{amsmath,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{azul}{HTML}{135B68}
+\hypersetup{colorlinks=true,allcolors=azul,pdftitle={Sete problemas de desigualdades},pdfauthor={Osvaldo L. Santos-Pereira}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul} ÁLGEBRA \quad / \quad NOTAS DE AULA}
+\fancyhead[R]{\small\itshape Sete problemas de desigualdades}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\footrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\titulo}[1]{{\color{azul}\bfseries\Large #1\par}}
+\newcommand{\subt}[1]{\par\medskip{\bfseries\color{azul}#1\par}}
+\newcommand{\prob}[3]{\pdfbookmark[1]{#1. #2}{p#1}\titulo{#1\quad #2}{\small\itshape #3\par}}
+\newcommand{\ideia}[1]{\par\medskip{\color{azul}\textbf{Para levar.} #1\par}}
+\newcommand{\perg}[1]{\par\emph{#1}\par}
+\begin{document}
+{\huge\bfseries Sete problemas de desigualdades\par}
+{\large Osvaldo L. Santos-Pereira\par}
+{\small Instituto de Física, Universidade Federal do Rio de Janeiro\par}
+\bigskip
+\titulo{Quando vale a pena tornar as variáveis iguais?}
+Escreva os pares $(1,9)$, $(2,8)$ e $(5,5)$. Todos têm soma 10. Antes de fazer as contas, tente prever qual par tem o maior produto. Agora confira.
+\[
+ 1\cdot9=9,\qquad 2\cdot8=16,\qquad 5\cdot5=25.
+\]
+Troque a regra. Mantenha o produto igual a 16 e compare as somas dos pares $(1,16)$, $(2,8)$ e $(4,4)$. Qual é a menor?
+\[
+ 1+16=17,\qquad 2+8=10,\qquad 4+4=8.
+\]
+O que mudou? No primeiro experimento, aproximar os números aumentou o produto. No segundo, aproximá-los diminuiu a soma. O par $(2,8)$ aparece nas duas experiências. Para decidir como melhorá-lo, precisamos saber o que deve ficar fixo.
+\subt{Uma conta explica os dois experimentos}
+Se $a,b\geq0$, podemos extrair suas raízes quadradas. O quadrado da diferença entre elas mede quanto falta para que sejam iguais.
+\[
+ 0\leq(\sqrt a-\sqrt b)^2=a+b-2\sqrt{ab}.
+\]
+Somando $2\sqrt{ab}$ aos dois lados e dividindo por 2, obtemos a desigualdade entre a média aritmética e a média geométrica, abreviada por MA--MG,
+\[
+ \frac{a+b}{2}\geq\sqrt{ab}.
+\]
+A igualdade ocorre exatamente quando $\sqrt a=\sqrt b$, ou seja, quando $a=b$. Se $a+b=10$, temos $\sqrt{ab}\leq5$ e, portanto, $ab\leq25$. Se $ab=16$, temos $(a+b)/2\geq4$, de modo que $a+b\geq8$.
+
+Os pares iguais da experiência atingem esses limites. É isso que permite afirmar que encontramos o maior produto e a menor soma entre \emph{todos} os pares admissíveis, mesmo tendo testado apenas três em cada caso.
+\subt{Como acompanhar as soluções}
+Antes de ler cada prova, cubra a solução e tente responder à pergunta em itálico. Depois, procure a linha em que a hipótese entra na conta. Por fim, teste a igualdade no enunciado original. Esse último passo permite distinguir uma estimativa útil de um valor que realmente pode ser atingido.
+\newpage
+\prob{1}{De onde vem o 8?}{J. M. Steele [1], exercício 2.7, com a hipótese corrigida.}
+Se $x,y,z\geq0$ e $xyz\geq1$, prove que
+\[
+ (1+x)(1+y)(1+z)\geq8.
+\]
+Como estender o resultado a mais fatores?
+\perg{Que estimativa para cada parêntese faria aparecer o produto $xyz$?}
+As trincas $(1,1,1)$ e $(2,1,1/2)$ têm produto 1. A primeira dá $2^3=8$ e a segunda dá $3\cdot2\cdot(3/2)=9$. Para entender o papel do 2, aplique MA--MG aos dois termos de cada parêntese.
+\[
+ 1+x\geq2\sqrt x,\qquad 1+y\geq2\sqrt y,\qquad 1+z\geq2\sqrt z.
+\]
+Todos os lados são não negativos. Multiplicar por qualquer um deles preserva o sentido das desigualdades. Assim,
+\[
+ (1+x)(1+y)(1+z)\geq8\sqrt{xyz}\geq8.
+\]
+Como $xyz\geq1$, nenhum fator é zero. Se uma das três estimativas for estrita, o produto também será. Logo, só há igualdade em $x=y=z=1$, que de fato dá 8. Voltaremos à extensão depois das sete soluções.
+\ideia{Compare cada parcela variável com a constante que a acompanha.}
+\vspace{1.4em}
+\prob{2}{O caminho de volta}{R. Bulajich Manfrino, J. A. Gómez Ortega e R. Valdez Delgado [2], exercício 1.39.}
+Se $a,b,c>0$ e $(1+a)(1+b)(1+c)=8$, prove que $abc\leq1$.
+\perg{Em que linha da prova anterior usamos pela primeira vez o limite inferior para o produto das três variáveis?}
+Só na última comparação com 8. A estimativa anterior vale para quaisquer números positivos. Substituindo o valor dado, obtemos
+\[
+ 8=(1+a)(1+b)(1+c)\geq8\sqrt{abc}.
+\]
+Dividimos por 8 e elevamos ao quadrado, pois ambos os lados são positivos. Assim $abc\leq1$. Para ter $abc=1$, as três aplicações de MA--MG precisam dar igualdade. Isso ocorre exatamente em $a=b=c=1$.
+
+Inverter a implicação do problema 1 daria uma conclusão falsa. Por exemplo, $(8,1/4,1/4)$ dá $9(5/4)^2>8$, embora $8(1/4)^2=1/2<1$.
+O que podemos concluir pela lógica do primeiro enunciado? Se o produto dos parênteses for \emph{menor} que 8, então $abc<1$. De fato, $abc\geq1$ obrigaria o produto dos parênteses a ser pelo menos 8. Essa dedução deixa justamente de fora o valor 8 que nos interessa.
+\ideia{Guarde a estimativa intermediária. Ela ainda contém a incógnita.}
+\newpage
+\prob{3}{Um produto escondido em um polinômio}{A. Engel [3], capítulo 10, problema 72.}
+Seja $P$ um polinômio de grau $n$ com coeficientes positivos,
+\[
+ P(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+1.
+\]
+Suponha que suas $n$ raízes sejam reais, contando cada raiz tantas vezes quantas ela se repete. Prove que $P(2)\geq3^n$.
+\perg{Como o termo constante pode nos ajudar a calcular um valor longe de zero?}
+Observe o exemplo
+\[
+ (x+2)(x+1/2)=x^2+\tfrac52x+1.
+\]
+O termo constante é o produto $2\cdot(1/2)$. Em $x=2$, os mesmos números aparecem nas somas $2+2$ e $2+1/2$. O valor obtido é $4\cdot(5/2)=10$, um pouco acima de $3^2=9$.
+\subt{Das raízes aos fatores}
+O polinômio é \emph{mônico}, isto é, o coeficiente de $x^n$ vale 1. Para $x\geq0$, todos os termos são não negativos e o termo constante vale 1. Logo, cada raiz é negativa. Escreva-as como $-r_1,\ldots,-r_n$, com $r_i>0$.
+
+Cada raiz $-r_i$ fornece um fator $x+r_i$. Ao retirar os $n$ fatores, sobra apenas o coeficiente de maior grau, que vale 1. Para abreviar, usamos $\prod$ para multiplicar e $\sum$ para somar. Por exemplo,
+\[
+ \prod_{i=1}^3 r_i=r_1r_2r_3,\qquad \sum_{i=1}^3 r_i=r_1+r_2+r_3.
+\]
+Portanto $P(x)=\prod_{i=1}^n(x+r_i)$ e $P(0)=\prod_{i=1}^n r_i=1$.
+\subt{Por que separar o 2 em duas unidades?}
+Para três números positivos, a MA--MG diz que $(u+v+w)/3\geq\sqrt[3]{uvw}$. Usaremos como resultado conhecido sua forma geral para $m$ números positivos,
+\[
+ \frac1m\sum_{j=1}^m u_j\geq\left(\prod_{j=1}^m u_j\right)^{1/m},
+\]
+com igualdade exatamente quando todos são iguais. Escrever $2=1+1$ produz três parcelas cujo produto é $r_i$. Assim $2+r_i=1+1+r_i\geq3\sqrt[3]{r_i}$. Multiplicando, obtemos
+\[
+ P(2)\geq3^n\left(\prod_{i=1}^n r_i\right)^{1/3}=3^n.
+\]
+Há igualdade se e somente se cada $r_i$ vale 1, ou seja, $P(x)=(x+1)^n$. A prova também admite coeficientes intermediários nulos, pois $P(x)\geq1$ para $x\geq0$ continua válido.
+\ideia{Escolha a decomposição da constante pensando na igualdade desejada.}
+\newpage
+\prob{4}{Uma soma que domina um produto}{G. H. Hardy, J. E. Littlewood e G. Pólya [4], teorema 151.}
+Dados $n\geq2$, $a_i>0$ e $S=\sum_{i=1}^n a_i$, prove que
+\[
+ \prod_{i=1}^n(1+a_i)<\sum_{k=0}^n\frac{S^k}{k!}.
+\]
+O fatorial $k!$ é o produto dos inteiros de 1 até $k$, como em $3!=1\cdot2\cdot3=6$. Por convenção, $0!=1$. Assim, a soma começa com $1+S+S^2/2$.
+\perg{Se as variáveis forem iguais, ainda haverá uma diferença entre os lados?}
+Para $n=2$, o produto vale $1+S+a_1a_2$. Subtraindo-o da soma, sobra
+\[
+ \frac{(a_1+a_2)^2}{2}-a_1a_2=\frac{a_1^2+a_2^2}{2}>0.
+\]
+Mesmo em $a_1=a_2=1$, a diferença vale 1. Para entender o caso geral, vamos primeiro encontrar o maior produto possível com a soma dada.
+\subt{Primeiro, iguale os fatores}
+A média dos números $1+a_i$ vale $(n+S)/n$. Pela MA--MG,
+\[
+ \prod_{i=1}^n(1+a_i)\leq(1+S/n)^n.
+\]
+O lado direito é atingido quando cada $a_i=S/n$. Falta compará-lo com a soma do enunciado.
+\subt{Depois, conte as escolhas}
+Em $(1+u)^3$, o termo $u^2$ aparece três vezes. Podemos escolher $u$ no primeiro e no segundo parênteses, no primeiro e no terceiro ou nos dois últimos. Assim,
+\[
+ (1+u)^3=1+3u+3u^2+u^3.
+\]
+Em $n$ parênteses, há $n(n-1)\cdots(n-k+1)$ maneiras de escolher $k$ posições em ordem. Cada grupo foi contado $k!$ vezes, uma por ordenação. Dividir por $k!$ dá o número de grupos, escrito $\binom nk$. Com $\binom n0=1$, o binômio de Newton dá
+\[
+ (1+S/n)^n=\sum_{k=0}^n\frac{\binom nk}{n^k}S^k.
+\]
+Os termos de graus 0 e 1 são $1$ e $S$. Para $2\leq k\leq n$, dividimos cada um dos $k$ fatores do numerador por $n$ e obtemos
+\[
+ \frac{\binom nk}{n^k}=\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right)<\frac1{k!}.
+\]
+Todos os fatores do produto são positivos e no máximo 1. O segundo é $1-1/n<1$. Como $S>0$, já no grau 2 a soma supera a cota máxima. Logo, a desigualdade é sempre estrita.
+\ideia{Separe a busca do máximo da comparação com a cota proposta.}
+\newpage
+\prob{5}{Frações que repartem uma unidade}{R. Bulajich Manfrino, J. A. Gómez Ortega e R. Valdez Delgado [2], exercício 1.46.}
+Para $n\geq2$ e $x_i>0$, prove que
+\[
+ \sum_{i=1}^n\frac1{1+x_i}=1
+ \quad\Longrightarrow\quad
+ \prod_{i=1}^n x_i\geq(n-1)^n.
+\]
+\perg{Se uma das frações representa uma parte da unidade, como escrever a parte que falta?}
+Chame cada fração de $y_i=1/(1+x_i)$. Temos $0<y_i<1$ e $\sum_i y_i=1$. A equação $y_i(1+x_i)=1$ dá $x_i=(1-y_i)/y_i$. Por exemplo, se a fração é $1/4$, a parte que falta é $3/4$ e a razão entre elas é 3.
+\subt{Três partes}
+Como $y_1+y_2+y_3=1$, podemos escrever
+\[
+ x_1=\frac{y_2+y_3}{y_1},\qquad
+ x_2=\frac{y_1+y_3}{y_2},\qquad
+ x_3=\frac{y_1+y_2}{y_3}.
+\]
+Aplique MA--MG em cada numerador. Cada $y_i$ aparece sob duas raízes quadradas. Por isso, ao multiplicar, recuperamos exatamente o denominador.
+\[
+ x_1x_2x_3\geq
+ \frac{8\sqrt{y_2y_3}\sqrt{y_1y_3}\sqrt{y_1y_2}}{y_1y_2y_3}
+ =\frac{8y_1y_2y_3}{y_1y_2y_3}=8.
+\]
+\subt{Quantas vezes aparece cada parte?}
+Para $n\geq3$, o símbolo $j\ne i$ indica que deixamos de fora o índice $i$. A soma que resta tem $n-1$ parcelas. Logo,
+\[
+ 1-y_i=\sum_{j\ne i}y_j
+ \geq(n-1)\left(\prod_{j\ne i}y_j\right)^{1/(n-1)}.
+\]
+Fixe, por exemplo, $y_1$. Ele só falta na linha $i=1$. Nas outras $n-1$ linhas, seu expoente é $1/(n-1)$, de modo que o expoente total é 1. O mesmo vale para cada parte. Portanto,
+\[
+ \prod_{i=1}^n x_i=\frac{\prod_i(1-y_i)}{\prod_i y_i}
+ \geq(n-1)^n\frac{\prod_i y_i}{\prod_i y_i}=(n-1)^n.
+\]
+Para comparar duas partes, omita uma terceira. Na igualdade, as partes restantes devem ser iguais pela MA--MG. Logo, todas valem $1/n$, o que equivale a $x_i=n-1$ e realiza a cota.
+
+Com $n=2$, temos $x_1=y_2/y_1$ e $x_2=y_1/y_2$. Todo par admissível satisfaz $x_1x_2=1$, mesmo que suas partes sejam diferentes.
+\ideia{Ao multiplicar estimativas, acompanhe um único fator em todas as linhas.}
+\newpage
+\prob{6}{O que muda quando o produto é fixo?}{Vasile Cîrtoaje [5]. A prova adapta a primeira solução do autor.}
+Se $n\geq2$, $a_i>0$ e $\prod_i a_i=1$, prove que
+\[
+ \sum_{i=1}^n\frac1{1+(n-1)a_i}\geq1.
+\]
+\perg{Podemos encontrar frações menores ou iguais às dadas e cuja soma seja exatamente 1?}
+Divida cada parcela de uma soma de números positivos pelo total. As frações obtidas somam 1. Por exemplo, $2/7+5/7=1$ porque $7=2+5$. Vamos construir um denominador comum com essa propriedade.
+\subt{De onde vem o expoente?}
+Para $abc=1$, experimente $T=a^{-r}+b^{-r}+c^{-r}$. Expoente negativo significa inverso, como em $8^{-2/3}=1/(\sqrt[3]{8})^2=1/4$. Deixamos o primeiro termo de lado e usamos $bc=1/a$ nos outros dois.
+\[
+ T\geq a^{-r}+2(bc)^{-r/2}
+ =a^{-r}+2a^{r/2}=a^{-r}(1+2a^{3r/2}).
+\]
+Queremos o parêntese $1+2a$. Basta pedir $3r/2=1$, isto é, $r=2/3$. Dividindo a estimativa por $T(1+2a)>0$, encontramos
+\[
+ \frac1{1+2a}\geq\frac{a^{-2/3}}{T}.
+\]
+Repita a conta para $b$ e $c$. A soma dos três numeradores à direita é $T$, exatamente como queríamos.
+\subt{A mesma escolha com mais termos}
+Com $n-1$ termos na média, o expoente após a fatoração será $r+r/(n-1)$. Para que valha 1, tome $r=(n-1)/n$. Defina $T=\sum_{j=1}^n a_j^{-r}$. Como $\prod_{j\ne i}a_j=1/a_i$, a média geométrica dos termos restantes é
+\[
+ \left(\prod_{j\ne i}a_j^{-r}\right)^{1/(n-1)}
+ =(1/a_i)^{-r/(n-1)}=a_i^{1/n}.
+\]
+Logo, pela MA--MG e pela relação $1/n+r=1$,
+\[
+ T\geq a_i^{-r}+(n-1)a_i^{1/n}=a_i^{-r}[1+(n-1)a_i].
+\]
+Dividindo por $T[1+(n-1)a_i]$ e somando, obtemos
+\[
+ \sum_i\frac1{1+(n-1)a_i}\geq\sum_i\frac{a_i^{-r}}{T}=1.
+\]
+Para $n\geq3$, qualquer par aparece junto em alguma média. A igualdade em todas força os $a_i$ a serem iguais. O produto fixa esse valor em 1, que funciona. Para $n=2$, o par é $(a,1/a)$ e a soma é $1/(1+a)+a/(1+a)=1$.
+\ideia{Escolha o expoente fazendo a conta de trás para a frente.}
+\newpage
+\prob{7}{Dois problemas de máximo e mínimo}{J. M. Steele [1], exercício 2.8.}
+Dados $a_1,\ldots,a_n,c,d>0$, procure entre os $x_i>0$ o maior valor de $\prod_i x_i$ quando $\sum_i a_ix_i=c$ e o menor valor de $\sum_i a_ix_i$ quando $\prod_i x_i=d$. Em que ponto se atinge cada extremo?
+\perg{Se $2x+3y=12$, devemos igualar $x$ e $y$ ou $2x$ e $3y$?}
+Com $x=y=12/5$, obtemos $xy=144/25$. Com $2x=3y=6$, obtemos $x=3$, $y=2$ e $xy=6=150/25$. A segunda escolha é melhor. Para saber se é a melhor de todas, observe que $(2x)(3y)=6xy$. O fator 6 é fixo. Maximizar um produto equivale a maximizar o outro.
+
+Na forma geral, chame de $u_i=a_ix_i$ a contribuição de cada variável para a soma e ponha $A=\prod_i a_i$. Temos então
+\[
+ \sum_i u_i=\sum_i a_ix_i,\qquad \prod_i u_i=A\prod_i x_i.
+\]
+\subt{Soma dada, produto máximo}
+Se $\sum_i u_i=c$, a média aritmética é $c/n$. A MA--MG dá
+\[
+ \left(A\prod_i x_i\right)^{1/n}\leq\frac cn
+ \quad\Longrightarrow\quad
+ \prod_i x_i\leq\frac{(c/n)^n}{A}.
+\]
+Para igualar os $u_i$, cada um deve receber a parcela $c/n$. Portanto,
+\[
+ x_i=\frac{c}{na_i},\qquad M=\frac{(c/n)^n}{\prod_i a_i}.
+\]
+De fato, $\sum_i a_ix_i=\sum_i c/n=c$, e o produto desses $x_i$ vale $M$. A cota é atingida.
+\subt{Produto dado, soma mínima}
+Agora $\prod_i u_i=Ad$, de modo que a média geométrica é fixa. Logo,
+\[
+ \frac1n\sum_i a_ix_i\geq(Ad)^{1/n}.
+\]
+Se os $u_i$ forem iguais, cada um valerá $(Ad)^{1/n}$. Assim,
+\[
+ x_i=\frac{(Ad)^{1/n}}{a_i},\qquad m=n\left(d\prod_i a_i\right)^{1/n}.
+\]
+O produto desses $x_i$ é $Ad/A=d$, e a soma ponderada vale $m$. Em ambas as partes, a igualdade na MA--MG determina todos os $u_i$. Cada extremo tem, portanto, um único ponto de realização.
+
+Confira com os pesos 2 e 3 e o produto $d=6$. Cada contribuição vale $\sqrt{6\cdot6}=6$. Recuperamos o par $(3,2)$ e a soma mínima 12.
+\ideia{Iguale as contribuições $a_ix_i$ para a soma ponderada.}
+\newpage
+\pdfbookmark[1]{Três famílias de desigualdades}{familias}
+\titulo{O que podemos generalizar?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llp{8.1cm}@{}}
+\toprule
+\textbf{Família}&\textbf{Problemas}&\textbf{Pergunta para o leitor}\\
+\midrule
+Produto fixo&1, 2 e 3& O que acontece se trocarmos o 1 ou o 2 por um número positivo qualquer?\\[4pt]
+Soma fixa e pesos&4 e 7& Quais quantidades devem ficar iguais para atingir o extremo?\\[4pt]
+Somas de frações&5 e 6& Como passar de uma condição de soma para uma condição de produto?\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subt{I. Produto fixo}
+No problema 3, escrevemos $2=1+1$. Se trocarmos 2 por $t=1/2$, já não podemos contar unidades inteiras dessa maneira. Vamos manter $t>0$ e abrir os parênteses.
+\[
+ (t+x)(t+y)(t+z)=t^3+t^2(x+y+z)+t(xy+xz+yz)+xyz.
+\]
+Se $x,y,z>0$ e $g=\sqrt[3]{xyz}$, então $x+y+z\geq3g$. Para os pares, observe que $(xy)(xz)(yz)=(xyz)^2$. Logo, $xy+xz+yz\geq3g^2$. Reunindo os termos, obtemos
+\[
+ (t+x)(t+y)(t+z)\geq t^3+3t^2g+3tg^2+g^3=(t+g)^3.
+\]
+Com $n$ variáveis positivas, escreva $g=(\prod_i x_i)^{1/n}$. Para formar um termo com $t^{n-k}$, escolhemos $k$ parênteses de onde tirar as variáveis. Nos demais, escolhemos $t$. Por exemplo, com quatro variáveis, há seis pares e cada variável aparece em três deles.
+
+Em geral, os $N=\binom nk$ produtos de $k$ variáveis contêm $kN$ posições no total. Como todas as variáveis aparecem o mesmo número de vezes, cada uma ocupa $kN/n$ posições. Ao multiplicar os $N$ produtos e extrair a raiz de ordem $N$, encontramos sua média geométrica,
+\[
+ \left[\left(\prod_i x_i\right)^{kN/n}\right]^{1/N}=g^k.
+\]
+Por MA--MG, a soma desse grupo é pelo menos $Ng^k$. Somando os grupos de $k=1$ até $n$ e incluindo o termo $t^n$, chegamos a
+\[
+ \prod_{i=1}^n(t+x_i)\geq\sum_{k=0}^n\binom nk t^{n-k}g^k=(t+g)^n.
+\]
+Como $t>0$, o grupo $k=1$ já dá desigualdade estrita se dois valores diferirem. Se todos valem $g$, há igualdade.
+
+Com $t=1$ e $\prod_i x_i\geq1$, o produto é pelo menos $2^n$, como pedia o problema 1. Se o produto dos fatores $1+x_i$ valer $2^n$, então $(1+g)^n\leq2^n$, logo $g\leq1$, como no problema 2. Para $P$ mônico de grau $n$ com raízes reais negativas, aplicamos a cota aos opostos das raízes e obtemos
+\[
+ P(t)\geq\bigl(t+P(0)^{1/n}\bigr)^n.
+\]
+A igualdade corresponde a uma única raiz de multiplicidade $n$. Com $t=2$ e $P(0)=1$, recuperamos o problema 3.
+\newpage
+\subt{II. Soma fixa e pesos}
+Voltemos ao par $(2,8)$. Com $t=1$, temos $(1+2)(1+8)=27$. O par igual de mesmo produto é $(4,4)$ e dá 25. O par igual de mesma soma é $(5,5)$ e dá 36. As duas comparações cabem numa linha,
+\[
+ (1+4)^2\leq(1+2)(1+8)\leq(1+5)^2.
+\]
+Para $n$ números positivos, chame de $\mu=(\sum_i x_i)/n$ a média aritmética. Os fatores $t+x_i$ têm média aritmética $t+\mu$. Aplicando MA--MG a eles e usando a cota da página anterior, obtemos
+\[
+ (t+g)^n\ \leq\ \prod_{i=1}^n(t+x_i)\ \leq\ (t+\mu)^n,\qquad t>0.
+\]
+Fixar o produto fixa $g$. Igualar as variáveis a $g$ dá o mínimo. Fixar a soma fixa $\mu$. Igualar as variáveis a $\mu$ dá o máximo. Nos dois casos, qualquer diferença entre as variáveis torna a respectiva desigualdade estrita.
+
+No problema 4, o máximo é $(1+S/n)^n$. A soma com fatoriais é estritamente maior. Para $n=2$ e $S=2$, por exemplo, o máximo é 4 e a soma é 5. Já no problema 7 a soma é de contribuições $u_i=a_ix_i$. Igualar essas contribuições divide o total em partes iguais, mesmo quando os pesos são diferentes. Uma discussão mais ampla dos problemas 1, 2, 3 e 7 encontra-se em [6].
+\subt{III. Somas de frações}
+Nos problemas 5 e 6, o número $(n-1)^n$ aparece de duas maneiras. Se $n=3$, multiplicar por 2 cada termo de uma trinca de produto 1 dá uma trinca de produto 8. Para voltar, basta dividir cada termo pela raiz cúbica de 8. Essa mudança de escala permite deduzir cada problema do outro.
+
+\textbf{Do problema 5 ao 6.} Dado $\prod_i a_i=1$, ponha $x_i=(n-1)a_i$. Temos $\prod_i x_i=(n-1)^n$. Para reduzir todos os $x_i$ na mesma proporção, multiplique-os por um número $s$ entre 0 e 1. Acompanhe a soma
+\[
+ F(s)=\sum_i\frac1{1+sx_i}.
+\]
+Quando $s$ aumenta, cada denominador cresce e cada fração diminui. A soma varia sem saltos, pois os denominadores são sempre positivos e as operações de soma, multiplicação e divisão por números não nulos são contínuas.
+
+Se $F(1)<1$, como $F(0)=n>1$, a soma passaria por 1 em algum $0<s<1$. Mas o produto dos novos números seria $s^n(n-1)^n<(n-1)^n$, contrariando o problema 5. Portanto $F(1)\geq1$.
+
+\textbf{Do problema 6 ao 5.} Agora a soma das frações é 1. Tome $g=(\prod_i x_i)^{1/n}$ e $a_i=x_i/g$. O produto dos $a_i$ é 1. Se $g<n-1$, teríamos $x_i=ga_i<(n-1)a_i$ para cada $i$. O problema 6 daria
+\[
+ 1=\sum_i\frac1{1+x_i}>\sum_i\frac1{1+(n-1)a_i}\geq1,
+\]
+uma contradição. Logo $g\geq n-1$. Quando $g=n-1$, os denominadores coincidem e os casos de igualdade se correspondem.
+\newpage
+\titulo{Até onde vai a condição sobre as frações?}
+Mantenha $n\geq2$ e $x_i>0$. Escreva novamente $y_i=1/(1+x_i)$, mas agora suponha que $\sum_i y_i=k$. Cada parte está entre 0 e 1, de modo que $0<k<n$. Se todas forem iguais, cada uma valerá $k/n$ e cada $x_i$ valerá $(n-k)/k$. Será esse o menor produto possível?
+
+\subt{Quando sobra uma parte da unidade}
+Com $n=3$ e $k=3/4$, sobrou $1/4$. Para obter o complemento da primeira fração, juntamos a sobra às outras duas partes,
+\[
+ 1-y_1=\tfrac14+y_2+y_3\geq\tfrac14+2\sqrt{y_2y_3}.
+\]
+As outras linhas têm a mesma sobra. Essa constante comum permite usar o resultado sobre produto fixo do bloco I.
+
+Para $0<k<1$, ponha $b=1-k>0$ e $q=(\prod_i y_i)^{1/n}$. Chame de $z_i$ a média geométrica das partes que restam ao omitir $y_i$. Então
+\[
+ z_i=\left(\prod_{j\ne i}y_j\right)^{1/(n-1)},\qquad
+ 1-y_i=b+\sum_{j\ne i}y_j\geq b+(n-1)z_i.
+\]
+Como no problema 5, cada $y_j$ entra $n-1$ vezes com expoente $1/(n-1)$. Assim $\prod_i z_i=\prod_i y_i=q^n$. Os números $(n-1)z_i$ têm média geométrica $(n-1)q$. Usando $t=b$ no bloco I, temos
+\[
+ \prod_i(1-y_i)\geq\prod_i[b+(n-1)z_i]\geq[b+(n-1)q]^n.
+\]
+Divida por $\prod_i y_i=q^n$. A MA--MG dá $q\leq k/n$. Como $b>0$, um denominador menor aumenta $b/q$. Portanto,
+\[
+ \prod_i x_i\geq\left(\frac bq+n-1\right)^n
+ \geq\left(\frac{n(1-k)}k+n-1\right)^n
+ =\left(\frac{n-k}{k}\right)^n.
+\]
+A última comparação só admite igualdade se $q=k/n$. Assim, todos os $y_i=k/n$, e os $x_i=(n-k)/k$ realizam o mínimo. No exemplo, cada $x_i=3$ e o mínimo é 27.
+
+Para $k=1$, a sobra desaparece. Vale o problema 5, com mínimo $(n-1)^n$. Para $n\geq3$, todos os $x_i$ devem valer $n-1$. Para $n=2$, todo par admissível minimiza o produto. Veja também [7] para a desigualdade com $0<k\leq1$.
+
+\subt{Quando a soma ultrapassa a unidade}
+Se $1<k<n$, tome $y_1=1-\varepsilon$ e $y_2=\cdots=y_n=(k-1+\varepsilon)/(n-1)$, com $0<\varepsilon<\min\{1,n-k\}$. Todas as partes ficam entre 0 e 1 e a soma continua igual a $k$. Agora
+\[
+ x_1=\frac{\varepsilon}{1-\varepsilon},\qquad
+ x_2=\cdots=x_n=\frac{n-k-\varepsilon}{k-1+\varepsilon}.
+\]
+Quando $\varepsilon$ se aproxima de zero, $x_1$ se aproxima de zero e os demais se aproximam do número positivo $(n-k)/(k-1)$. O produto fica tão pequeno quanto quisermos. Como todos os fatores são positivos, ele nunca vale zero. Não existe mínimo.
+\newpage
+\pdfbookmark[1]{Revisão e referências}{fim}
+\titulo{Quanto se perde ao sair da igualdade?}
+Volte ao primeiro experimento. Para manter a soma 10, retire de um dos números a mesma quantidade que acrescentar ao outro. Partindo do par $(5,5)$, obtemos
+\[
+ (5-h)(5+h)=25-h^2,\qquad |h|<5.
+\]
+A diferença entre o produto máximo e o novo produto é exatamente $h^2$. O par $(2,8)$ corresponde a $h=3$ e perde 9. O par $(1,9)$ corresponde a $h=4$ e perde 16. Podemos também ler a fórmula no sentido inverso.
+
+Se o produto for pelo menos 24, então $25-h^2\geq24$. Logo $h^2\leq1$, isto é, $|h|\leq1$. Sem conhecer os dois números, sabemos que ambos estão entre 4 e 6. Essa é a ideia de estabilidade neste exemplo. Um produto próximo do máximo obriga os fatores a ficarem próximos de 5.
+\subt{Pergunta de revisão}
+Para um produto fixo, uma soma com pesos e uma soma de frações, quais quantidades você tentaria igualar? Em cada família, como verificaria se a escolha respeita a condição dada e se produz um máximo ou um mínimo? Use o caso de duas frações de soma 1 para explicar por que encontrar uma solução com termos iguais ainda deixa em aberto a questão da unicidade.
+\vspace{1.5em}
+\titulo{Referências}
+{\small
+\newcommand{\fonte}[2]{\par\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{azul}{[#1]}}#2\par}
+\fonte{1}{Steele, J. M. \emph{The Cauchy--Schwarz Master Class: An Introduction to the Art of Mathematical Inequalities}. Cambridge University Press, 2004. Exercícios 2.7 e 2.8.}
+\fonte{2}{Bulajich Manfrino, R., Gómez Ortega, J. A. e Valdez Delgado, R. \emph{Inequalities: A Mathematical Olympiad Approach}. Birkhäuser, 2009. Exercícios 1.39 e 1.46.}
+\fonte{3}{Engel, A. \emph{Problem-Solving Strategies}. Springer, 1998. Capítulo 10, problema 72.}
+\fonte{4}{Hardy, G. H., Littlewood, J. E. e Pólya, G. \emph{Inequalities}. 2. ed. Cambridge University Press, 1952. Teorema 151.}
+\fonte{5}{Cîrtoaje, V. \emph{Algebraic Inequalities: Old and New Methods}. GIL Publishing House, 2006.}
+\fonte{6}{Santos-Pereira, O. L. \emph{Diagonal Minimizers of Posynomials under Weighted Geometric-Mean Constraints: Sharp Shifted-Product Bounds and Stability}. \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7826941}{SSRN 7826941}.}
+\fonte{7}{Qian, W.-M. Schur convexity for the ratios of the Hamy and generalized Hamy symmetric functions. \emph{Journal of Inequalities and Applications}, 2011, artigo 131. Corolário 1.1, equação (3.19) e observação 2. \href{https://doi.org/10.1186/1029-242X-2011-131}{doi:10.1186/1029-242X-2011-131}.}
+}
+\end{document}
