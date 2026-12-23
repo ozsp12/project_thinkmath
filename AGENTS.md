@@ -1,0 +1,29 @@
+# Orientações para o projeto Think Math
+
+## Escopo
+
+Este repositório reúne as aulas e os materiais da playlist Think Math, de Osvaldo L. Santos-Pereira. Cada vídeo mostra uma exploração matemática na mesa digital, com raciocínio em voz alta, contas, desenhos e mudanças de direção.
+
+Leia [o fluxo editorial](docs/fluxo_editorial.md), o [README principal](README.md) e o README do episódio antes de trabalhar. As instruções atuais do autor prevalecem sobre estas convenções.
+
+## Trabalho editorial
+
+- Ajude a formular pautas flexíveis que preservem o caráter lúdico e reflexivo da série.
+- Depois da gravação, use a transcrição e os registros disponíveis para preparar uma aula autônoma em português, em PDF e LaTeX.
+- Confira hipóteses, domínios, cálculos, provas e generalizações. Distinga conjecturas de resultados demonstrados.
+- Preserve tentativas relevantes e explique os erros. Identifique correções do vídeo e ampliações produzidas depois da gravação.
+- Não presuma o conteúdo de conversas inacessíveis, fórmulas ausentes da transcrição, links, referências bibliográficas ou timestamps.
+- Quando faltarem tempos verificáveis, prepare a estrutura dos capítulos e registre a temporização como pendente.
+- Use o episódio 01 como referência visual para as notas. Preserve os dados confirmados do autor e o padrão de sua apresentação.
+- Prepare título, thumbnail em 16:9, descrição com capítulos e tags separadas por vírgulas. As tags devem ter até 500 caracteres, incluindo espaços e separadores.
+- Registre nos arquivos do episódio as decisões necessárias para retomar o trabalho em outra conversa.
+
+## Arquivos e manutenção
+
+- Mantenha uma pasta ep_NN/ por episódio e ideias ainda não definidas em backlog/.
+- Mantenha no README principal a descrição da playlist e uma lista de episódios com descrição breve, vídeo e PDF. Coloque a descrição extensa de cada vídeo na pasta correspondente.
+- Preserve nomes e links já publicados. Use nomes estáveis, com revisões no Git, sem duplicar PDFs ou fontes por número de versão.
+- Acrescente bibliografia e figuras externas apenas quando necessárias. Não versione arquivos temporários de compilação.
+- Antes de publicar uma alteração, leia a versão atual dos arquivos e preserve trabalhos existentes. Use atualização normal de branch, sem sobrescrever mudanças concorrentes.
+- Na entrega de uma aula, compile e inspecione o PDF, confira fontes, links e materiais do YouTube. Em alterações apenas documentais, confira o diff e os links locais.
+- Relate somente ações efetivamente concluídas e identifique pendências. Preparar materiais do YouTube não significa publicá-los na plataforma.

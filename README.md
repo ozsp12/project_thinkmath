@@ -1,12 +1,20 @@
-# ThinkMath · Raciocínio Matemático
+# Think Math · Raciocínio Matemático
 
 [Assistir à playlist no YouTube](https://www.youtube.com/playlist?list=PLWJNRPiQ7gX4)
 
-Como se aprende a pensar como um matemático? Na série **ThinkMath**, abro o caderno e exploro uma pergunta sem um roteiro fechado. Mostro como escolho os primeiros exemplos, o que faço quando uma tentativa falha e como procuro um contraexemplo antes de tentar demonstrar uma conjectura.
+Como se aprende a pensar como um matemático? Na série **Think Math**, abro o caderno e exploro uma pergunta sem um roteiro fechado. Mostro como escolho os primeiros exemplos, o que faço quando uma tentativa falha e como procuro um contraexemplo antes de tentar demonstrar uma conjectura.
 
 Uma parte importante desse exercício começa depois de encontrar a resposta. O que muda se retirarmos uma hipótese? Será que um desenho explica a fórmula? Até onde podemos generalizar o argumento? São essas perguntas que nos levam de uma área da matemática a outra.
 
 Este repositório reúne as notas de aula da playlist. A partir dos rascunhos e da transcrição de cada vídeo, organizo as ideias, completo as demonstrações e desenvolvo algumas das questões que ficaram em aberto durante a gravação.
+
+A proposta é lúdica e reflexiva: acompanhar contas, desenhos, tentativas e mudanças de direção, prestando atenção às escolhas que fazemos ao raciocinar.
+
+## Como cada aula é construída
+
+Discutimos uma pergunta e preparamos uma pauta flexível. A exploração acontece durante a gravação na mesa digital. Depois, a transcrição e os registros do vídeo dão origem à nota de aula em PDF, com demonstrações verificadas, figuras e possíveis ampliações. Cada episódio recebe também título, thumbnail, descrição com capítulos e tags.
+
+O [fluxo editorial](docs/fluxo_editorial.md) registra as etapas e os materiais de cada episódio.
 
 ## Episódios
 
