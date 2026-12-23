@@ -1,4 +1,4 @@
-# MathThink · Como se constrói um raciocínio matemático?
+# ThinkMath · Como se constrói um raciocínio matemático?
 
 **Osvaldo L. Santos-Pereira, PhD** · [Canal educacional no YouTube](https://www.youtube.com/@ozlsp12)
 
@@ -12,9 +12,9 @@ Após cada gravação, vou usar a transcrição e os rascunhos para organizar um
 
 ### [EP 01 · Dez bolinhas e o maior produto](ep_01/)
 
-Se dois inteiros positivos somam 10, o maior produto ocorre em 5 × 5. E se forem três? Com dez bolinhas e dois separadores, contamos as distribuições possíveis e descobrimos por que transferir uma única bolinha pode aumentar o produto.
+Quantos pares de inteiros positivos somam 10? As respostas cinco e nove dependem de como contamos os pares. E por que, no meio da tentativa, aparece o número 45? O primeiro episódio acompanha o rascunho desde a escolha de um separador até a demonstração da desigualdade das médias. Pelo caminho surgem a física estatística, os triângulos, as matrizes e um problema de estoque.
 
-[Nota de aula em PDF](ep_01/soma_10.pdf) · [Fonte LaTeX](ep_01/soma_10.tex)
+[Nota de aula em PDF](ep_01/soma_10.pdf) · [Fonte LaTeX](ep_01/soma_10.tex) · [Descrição e capítulos do vídeo](ep_01/youtube.txt)
 
 ## Ideias para explorar
 

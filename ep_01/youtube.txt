@@ -1,0 +1,36 @@
+Como pensa um matemático? O que dá para descobrir com x + y = 10 | ThinkMath #01
+
+Quantos pares de inteiros positivos somam 10? Se você respondeu cinco e outra pessoa respondeu nove, antes de conferir a conta, pergunte se ela contou (1, 9) e (9, 1) como duas soluções.
+
+No primeiro episódio do ThinkMath, abro o caderno e começo a rabiscar. Desenho dez bolinhas, tento uma combinação que dá 45 e volto ao desenho para entender o que contei. Depois acrescento uma terceira variável, encontro triângulos na disposição dos pares e uso uma matriz para organizar as soluções.
+
+A certa altura, troco a pergunta. Entre todos os pares que somam 10, qual tem o maior produto? A resposta nos leva à derivada de uma parábola e a uma demonstração da desigualdade entre as médias aritmética e geométrica.
+
+Deixei alguns desafios no vídeo. Na nota de aula, desenvolvi as provas e retomei duas distinções importantes. No exemplo de estoque, a restrição é linear e o produto é quadrático. Na discussão sobre spin, distinguimos os estados quânticos, mantendo os elétrons indistinguíveis.
+
+Nota de aula em PDF
+https://github.com/ozsp12/project_thinkmath/blob/main/ep_01/soma_10.pdf
+
+Capítulos
+
+00:00 Como raciocinar como um matemático?
+00:49 Inteiros e equações diofantinas
+01:49 Dez bolinhas e um separador
+03:29 Cinco ou nove pares? O papel da reflexão
+03:52 Por que a combinação deu 45?
+05:06 Como contar os espaços entre as bolinhas
+06:12 Uma terceira variável e 36 soluções
+07:33 Contagem na física estatística e spin
+08:45 De volta aos pares e à função piso
+09:35 Desenhando as soluções
+11:57 Os triângulos e a soma das áreas
+13:44 A matriz de soma 10 e a diagonal secundária
+16:20 O que acontece com o produto?
+17:22 Do produto à função quadrática
+18:51 Como encontrar o máximo pela derivada
+20:00 Otimização, pesquisa operacional e estoque
+21:38 Demonstração da desigualdade entre as médias
+23:36 O desafio de generalizar para mais variáveis
+24:52 Como continuar estudando depois de resolver o exercício
+
+#ThinkMath #Matemática #AnáliseCombinatória

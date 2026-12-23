@@ -1,4 +1,4 @@
-# Sete problemas de desigualdades
+# ThinkMath · Sete problemas de desigualdades
 
 Quando vale a pena tornar as variáveis iguais? A nota começa comparando pares de soma fixa e pares de produto fixo. Depois das sete soluções, reúne os argumentos em três famílias e discute quanto se perde ao se afastar da igualdade.
 

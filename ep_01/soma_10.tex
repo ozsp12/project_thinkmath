@@ -8,7 +8,7 @@
 \definecolor{cobre}{HTML}{A43F19}
 \hypersetup{colorlinks=true,allcolors=azul,pdftitle={Dez bolinhas e o maior produto},pdfauthor={Osvaldo L. Santos-Pereira}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{azul}\sffamily MATHTHINK \quad / \quad EP 01}
+\fancyhead[L]{\small\color{azul}\sffamily ThinkMath \quad / \quad EP 01}
 \fancyhead[R]{\small\itshape Dez bolinhas e o maior produto}
 \fancyfoot[C]{\thepage}\renewcommand{\footrulewidth}{.4pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -28,7 +28,7 @@ i\backslash j&0&1&2&3&4&5&6&7&8&9&10\\\hline
 \begin{document}
 \thispagestyle{empty}
 \pdfbookmark[0]{Dez bolinhas e o maior produto}{capa}
-{\large\sffamily\bfseries\color{azul} MATHTHINK \hfill EP 01\par}
+{\large\sffamily\bfseries\color{azul} ThinkMath \hfill EP 01\par}
 \medskip{\color{azul}\hrule}
 \vspace{2.2cm}
 {\fontsize{28}{35}\selectfont\bfseries Dez bolinhas e o maior produto\par}
@@ -51,7 +51,7 @@ i\backslash j&0&1&2&3&4&5&6&7&8&9&10\\\hline
 Instituto de Física, Universidade Federal do Rio de Janeiro\par
 \medskip{\color{azul}\hrule}
 \medskip
-{\small\sffamily\href{https://www.youtube.com/@ozlsp12}{YouTube educacional \quad @ozlsp12}\hfill\href{https://github.com/ozsp12/project_maththink}{Notas da série no GitHub}}
+{\small\sffamily\href{https://www.youtube.com/@ozlsp12}{YouTube educacional \quad @ozlsp12}\hfill\href{https://github.com/ozsp12/project_thinkmath}{Notas da série no GitHub}}
 \clearpage
 \begingroup\linespread{1.12}\selectfont
 \pdfbookmark[1]{Sobre o autor}{autor}
@@ -92,10 +92,141 @@ Perfil acadêmico & \href{https://ozsp12.github.io/}{Página pessoal}\quad \href
 
 {\LARGE\bfseries Dez bolinhas e o maior produto\par}
 \medskip
-\tema{1}{Onde estão os pares que somam 10?}\label{sec:1}
+\tema{1}{O que estamos contando?}
+\textit{Quantos pares de inteiros positivos somam 10?} Escreva sua resposta antes de continuar. Se você chegou a cinco e outra pessoa chegou a nove, comparem os critérios. Vocês contaram $(1,9)$ e $(9,1)$ uma ou duas vezes?
+
+Esse é o ponto de partida do ThinkMath. Ao resolver um exercício, vale a pena guardar o rascunho. Uma tentativa que deu errado pode revelar uma pergunta diferente. E uma resposta correta pode depender de uma hipótese que ainda não escrevemos.
+
+\subt{A escolha do domínio}
+Uma equação é chamada de \emph{diofantina} quando procuramos soluções inteiras. Em $x+y=10$, escolha qualquer inteiro $t$. O par $(t,10-t)$ resolve a equação. Isso inclui $(-2,12)$ e fornece infinitas soluções. Como toda solução tem $y=10-x$, a lista está completa.
+
+Se pedirmos inteiros \emph{não negativos}, $t$ poderá ir de 0 a 10. Temos onze pares ordenados. Se pedirmos inteiros \emph{positivos}, $t$ irá de 1 a 9. Saem os dois extremos. Para entender por que restam nove possibilidades, reparta dez unidades em dois grupos.
+\begin{center}
+\bolas{4}{0}\qquad $4+6=10$
+\end{center}
+Há nove espaços internos e basta escolher um deles. Mover a divisória uma casa para a direita acrescenta uma unidade ao primeiro grupo e retira uma do segundo.
+
+\subt{De onde veio a resposta 45?}
+Uma primeira tentativa no vídeo foi calcular $\binom{10}{2}=45$. O cálculo está correto. Ele conta maneiras de marcar duas bolinhas diferentes entre dez. Marcar a segunda e a oitava, por exemplo, ainda não nos diz em qual espaço cortar a fileira. Além disso, o par $(5,5)$ usa duas parcelas de mesmo tamanho, o que é perfeitamente permitido.
+
+A escolha que descreve cada par ordenado sem ambiguidade é a de \emph{um espaço entre nove}. Se as duas partes puderem trocar de lugar, imponha $x\leq y$. Como $y=10-x$, essa condição equivale a $2x\leq10$. Restam os cinco valores de $x$ entre 1 e 5.
+\[
+ (1,9),\quad(2,8),\quad(3,7),\quad(4,6),\quad(5,5).
+\]
+A mesma conta com soma $n$ dá $1\leq x\leq n/2$. Há tantos valores possíveis quanto inteiros positivos até $n/2$, isto é, $\lfloor n/2\rfloor$. Para $n=9$, por exemplo, $\lfloor 4{,}5\rfloor=4$.
+
+\textbf{Próxima pergunta.} O que acontece se colocarmos uma segunda divisória? Tente prever a resposta antes de listar as trincas.
+\newpage
+\tema{2}{Duas divisórias, três parcelas}\label{sec:3}
+Vamos repartir as mesmas dez bolinhas em três grupos positivos. Marque dois espaços diferentes entre os nove disponíveis. Um corte depois da segunda bolinha e outro depois da quinta produzem
+\[
+ \bolas{2}{5}\qquad (2,3,5).
+\]
+Se os cortes estão nas posições $p<q$, os tamanhos são $p$, $q-p$ e $10-q$. Para voltar dos tamanhos aos cortes, use $p=x$ e $q=x+y$. Assim, cada escolha de dois espaços descreve exatamente uma solução ordenada. Há nove escolhas para o primeiro espaço e oito para o outro. Como a ordem em que marcamos os espaços não importa, dividimos por dois,
+\[
+ \binom92=\frac{9\cdot8}{2}=36.
+\]
+\subt{Como eliminar todas as permutações?}
+A reflexão leva $(2,3,5)$ a $(5,3,2)$, mas não a $(3,2,5)$. Para considerar todas as trocas, escreva os tamanhos em ordem crescente, permitindo empates, $x\leq y\leq z$.
+
+Como $3x\leq10$, a menor parcela só pode ser 1, 2 ou 3. Fixado $x$, temos $z=10-x-y$. A condição $y\leq z$ dá $2y\leq10-x$. Portanto basta percorrer $y$ de $x$ até $\lfloor(10-x)/2\rfloor$. Para $x=2$, por exemplo, os valores possíveis de $y$ são 2, 3 e 4.
+\begin{center}
+\renewcommand{\arraystretch}{1.62}
+\begin{tabular}{@{}c c r r@{}}
+\toprule
+Cortes & $(x,y,z)$ & $xyz$ & Ordens distintas\\\midrule
+\bolas{1}{2}&$(1,1,8)$&8&3\\
+\bolas{1}{3}&$(1,2,7)$&14&6\\
+\bolas{1}{4}&$(1,3,6)$&18&6\\
+\bolas{1}{5}&$(1,4,5)$&20&6\\
+\bolas{2}{4}&$(2,2,6)$&24&3\\
+\bolas{2}{5}&$(2,3,5)$&30&6\\
+\bolas{2}{6}&$(2,4,4)$&32&3\\
+\bolas{3}{6}&$(3,3,4)$&\textbf{36}&3\\
+\midrule
+\multicolumn{2}{l}{8 trincas sem contar permutações}&&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+Quando os três números diferem, há $3\cdot2\cdot1=6$ ordens. Quando dois coincidem, basta escolher onde fica o número diferente. Há três escolhas. Temos quatro trincas de cada tipo, o que confirma $4\cdot6+4\cdot3=36$.
+
+O número 36 apareceu duas vezes. Uma vez conta as soluções ordenadas. A outra é o maior produto. Com soma 9, por exemplo, temos $\binom82=28$ soluções e produto máximo $3^3=27$. Guardemos a pergunta sobre o máximo. Antes de resolvê-la, vamos mudar as regras da contagem.
+\newpage
+\tema{3}{Das bolinhas à física estatística}
+No desenho com duas divisórias, os três grupos devem ter pelo menos uma bolinha. Pense agora em três caixas rotuladas $A$, $B$ e $C$. Se uma caixa puder ficar vazia, o que muda na conta?
+
+\subt{Como permitir o zero sem inventar uma regra nova?}
+Uma distribuição como $(0,3,7)$ passa a ser admissível. Coloque provisoriamente uma bolinha extra em cada caixa. O exemplo vira $(1,4,8)$, com soma 13. Essa operação tem volta, pois basta retirar uma unidade de cada grupo. Logo, distribuir dez bolinhas idênticas em três caixas, admitindo vazios, equivale a repartir treze em três grupos positivos. Há $\binom{12}{2}=66$ possibilidades.
+
+Em geral, $N$ bolinhas idênticas em $g$ caixas rotuladas dão $\binom{N+g-1}{g-1}$ distribuições quando todas as ocupações não negativas são permitidas. Em física, uma caixa pode representar um estado de uma partícula. Precisamos então saber quais ocupações são permitidas e o que distingue duas configurações.
+
+\subt{Duas partículas e três estados}
+Considere três estados de uma partícula, $A$, $B$ e $C$, e fixe apenas o número de partículas. Ignore, por enquanto, diferenças de energia. Para duas partículas com rótulos individuais, $AB$ significa que a primeira está em $A$ e a segunda em $B$. Trocar os rótulos dá $BA$. Para partículas idênticas, registramos quantas ocupam cada estado.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Modelo de contagem & Configurações & Total\\\midrule
+Partículas rotuladas & $AA,AB,AC,BA,BB,BC,CA,CB,CC$ & $3^2=9$\\
+Bósons idênticos & $AA,AB,AC,BB,BC,CC$ & $\binom42=6$\\
+Férmions idênticos & $AB,AC,BC$ & $\binom32=3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A primeira linha ilustra a contagem clássica com rótulos associada à estatística de Maxwell--Boltzmann. Na contagem de Bose--Einstein, vários bósons podem ocupar o mesmo estado. Na de Fermi--Dirac, o princípio de exclusão de Pauli limita a ocupação de cada estado completo a um férmion.
+
+Dois elétrons podem ocupar o mesmo orbital espacial com projeções de spin opostas, $+\hbar/2$ e $-\hbar/2$. As projeções distinguem os dois estados disponíveis. Os elétrons continuam indistinguíveis. Se $A$ e $B$ representarem esses estados, a ocupação $AB$ é permitida, enquanto $AA$ é proibida.
+
+Contamos configurações. Para calcular uma função de partição canônica, ainda seria preciso atribuir a cada configuração o peso correspondente à sua energia e à temperatura.
+
+{\small\textbf{Leitura.} \href{https://sites.esm.psu.edu/~vfm5153/TSM/lecture21.html}{Penn State, \textit{Thermodynamic and Statistical Mechanics}, aula 21, Bose--Einstein and Fermi--Dirac Distributions.}}
+\newpage
+\tema{4}{Quantos pontos cabem em um triângulo?}
+Voltemos aos nove pares positivos. Na linha $i$ de uma grade com nove colunas, marque a posição $j=10-i$. Pinte as casas à esquerda de uma cor e as da direita de outra. A pergunta sobre os dois triângulos do vídeo ganha duas interpretações. Podemos medir áreas ou contar casas inteiras.
+
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\fill[azul!18] (0,0)--(0,9)--(9,9)--cycle;
+\fill[cobre!17] (0,0)--(9,0)--(9,9)--cycle;
+\draw[azul,thick] (0,0) rectangle (9,9);
+\draw[azul,thick] (0,0)--(9,9);
+\node at (2.5,6.5) {$81/2$};\node at (6.5,2.5) {$81/2$};
+\node[below] at (4.5,0) {9 unidades};\node[rotate=90] at (-.5,4.5) {9 unidades};
+\begin{scope}[xshift=13cm]
+\foreach \i in {1,...,9}{
+\node[left] at (0,9.5-\i) {\small\i};
+\node[above] at (\i-.5,9) {\small\i};
+\foreach \j in {1,...,9}{
+\pgfmathtruncatemacro{\soma}{\i+\j}
+\ifnum\soma<10 \def\tom{azul!18}\else\ifnum\soma=10 \def\tom{azul}\else\def\tom{cobre!17}\fi\fi
+\fill[\tom] (\j-1,9-\i) rectangle (\j,10-\i);
+\ifnum\soma=10 \node[white] at (\j-.5,9.5-\i) {1};\fi}}
+\draw[white] (0,0) grid (9,9);
+\draw[azul] (0,0) rectangle (9,9);
+\node[below] at (4.5,0) {9 colunas};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{À esquerda, uma medida.} O quadrado de lado 9 tem área 81. A diagonal o divide em dois triângulos retângulos isósceles congruentes. Cada um tem área $9\cdot9/2=40{,}5$. A soma das áreas é $9^2$ porque, juntos, os triângulos recompõem o quadrado.
+
+\textbf{À direita, uma contagem.} Na primeira linha há oito casas antes da marca. Na segunda, sete. Na última, nenhuma. A reflexão troca as duas regiões claras. Cada uma contém
+\[
+ 8+7+\cdots+1+0=\frac{8\cdot9}{2}=36
+\]
+casas. Podemos conferir a soma juntando a lista à sua cópia invertida. Os nove pares assim formados somam 8 cada um. Para recuperar a grade inteira, precisamos incluir as nove marcas da antidiagonal,
+\[
+ 36+9+36=81.
+\]
+A reta do primeiro desenho atravessaria cada casa escura pela diagonal. Metade de cada uma das nove casas acrescentaria $9/2$ à área de cada região clara. Assim, $36+9/2=40{,}5$. A diferença entre as duas respostas está precisamente nas casas atravessadas pela reta.
+
+\subt{Por que o número 36 apareceu outra vez?}
+Uma casa com $i+j<10$ determina a trinca positiva $(i,j,10-i-j)$. Em sentido inverso, toda trinca positiva de soma 10 determina uma única casa dessa região pelas duas primeiras parcelas. Essa correspondência explica por que contamos exatamente as mesmas 36 trincas da página~\pageref{sec:3}.
+\newpage
+\tema{5}{Onde estão os pares que somam 10?}\label{sec:1}
 Os pares $(1,9)$, $(2,8)$ e $(5,5)$ têm soma 10. Seus produtos são 9, 16 e 25. Mas será que deixamos escapar algum par melhor? Antes de tentar uma prova, vamos desenhar todas as possibilidades.
 
-Comecemos admitindo o zero. Em uma grade, marque com 1 cada encontro da linha $i$ com a coluna $j$ em que $i+j=10$. Nos outros lugares, escreva 0. Essa é a matriz indicadora $A$ da condição de soma.
+Para enxergar também os extremos, incluímos o zero nesta primeira grade. Em uma grade, marque com 1 cada encontro da linha $i$ com a coluna $j$ em que $i+j=10$. Nos outros lugares, escreva 0. Essa é a matriz indicadora $A$ da condição de soma.
 \grade{0 & 0&0&0&0&0&0&0&0&0&0&\textcolor{azul}{\mathbf{1}}\\
 1 & 0&0&0&0&0&0&0&0&0&\textcolor{azul}{\mathbf{1}}&0\\
 2 & 0&0&0&0&0&0&0&0&\textcolor{azul}{\mathbf{1}}&0&0\\
@@ -121,10 +252,10 @@ Cada passo para baixo aumenta $i$ em uma unidade. Para manter a soma, precisamos
 10 & \textcolor{azul}{\mathbf{0}}&0&0&0&0&0&0&0&0&0&0}
 As pontas da antidiagonal agora valem zero. O par $(0,10)$ continua satisfazendo a equação, mas seu produto é zero, assim como o de $(10,0)$. Para contar soluções, precisamos distinguir esses zeros dos que estão fora da antidiagonal.
 
-\textbf{Daqui em diante, os números serão inteiros positivos.} Retiramos as linhas e colunas 0 e 10. Restam duas matrizes de ordem 9 e nove pares possíveis. O maior produto parece estar no centro. Por quê?
+\textbf{Daqui em diante, os números serão inteiros positivos.} Retiramos as linhas e colunas 0 e 10. Restam duas matrizes de ordem 9 e nove pares possíveis. A grade de 1 a 10 teria uma linha e uma coluna inteiras de zeros. Na grade de 1 a 9, $a_{ij}=1$ se $i+j=10$ e $a_{ij}=0$ nos demais casos.
 \newpage
-\tema{2}{O que acontece quando deslocamos o corte?}
-Uma fileira de dez bolinhas tem nove espaços internos. Um corte depois da segunda bolinha deixa duas de um lado e oito do outro. Desloque o corte uma casa para a direita. O produto passa de $2\cdot8=16$ para $3\cdot7=21$. Continue até a última posição.
+\tema{6}{O que acontece quando deslocamos o corte?}
+Podemos ler a antidiagonal sem a matriz inteira. Um corte depois da segunda bolinha deixa duas de um lado e oito do outro. Desloque o corte uma casa para a direita. O produto passa de $2\cdot8=16$ para $3\cdot7=21$. Continue até a última posição.
 \begin{center}
 \renewcommand{\arraystretch}{1.58}
 \begin{tabular}{@{}c c r r@{}}
@@ -158,42 +289,74 @@ Com nove bolinhas, o centro cai sobre a quinta bolinha. Os cortes mais próximos
 \]
 O melhor corte é o mais próximo de $n/2$. Há $n-1$ cortes ordenados e $\lfloor n/2\rfloor$ escolhas com $x\leq y$. O símbolo $\lfloor u\rfloor$ indica o maior inteiro que não ultrapassa $u$.
 \newpage
-\tema{3}{Duas divisórias, três parcelas}\label{sec:3}
-Vamos repartir as mesmas dez bolinhas em três grupos positivos. Marque dois espaços diferentes entre os nove disponíveis. Um corte depois da segunda bolinha e outro depois da quinta produzem
-\[
- \bolas{2}{5}\qquad (2,3,5).
-\]
-Se os cortes estão nas posições $p<q$, os tamanhos são $p$, $q-p$ e $10-q$. Para voltar dos tamanhos aos cortes, use $p=x$ e $q=x+y$. Assim, cada escolha de dois espaços descreve exatamente uma solução ordenada. Há nove escolhas para o primeiro espaço e oito para o outro. Como a ordem em que marcamos os espaços não importa, dividimos por dois,
-\[
- \binom92=\frac{9\cdot8}{2}=36.
-\]
-\subt{Como eliminar todas as permutações?}
-A reflexão leva $(2,3,5)$ a $(5,3,2)$, mas não a $(3,2,5)$. Para considerar todas as trocas, escreva os tamanhos em ordem crescente, permitindo empates, $x\leq y\leq z$.
+\tema{7}{O mesmo máximo por três caminhos}
+A tabela sugere que o maior produto ocorre em $(5,5)$. A identidade $25-(x-5)^2$ já o demonstrou. Por que voltar ao problema? Cada método revela uma informação diferente sobre a mesma sequência.
 
-Como $3x\leq10$, a menor parcela só pode ser 1, 2 ou 3. Fixado $x$, temos $z=10-x-y$. A condição $y\leq z$ dá $2y\leq10-x$. Portanto basta percorrer $y$ de $x$ até $\lfloor(10-x)/2\rfloor$. Para $x=2$, por exemplo, os valores possíveis de $y$ são 2, 3 e 4.
+\subt{Pelos inteiros, de um corte ao seguinte}
+Escreva $b_i=i(10-i)$ para $1\leq i\leq9$. Em vez de calcular todos os produtos, calcule quanto se ganha ao deslocar o corte uma casa,
+\[
+ b_{i+1}-b_i=(i+1)(9-i)-i(10-i)=9-2i,\qquad 1\leq i\leq8.
+\]
+Os ganhos são $7,5,3,1,-1,-3,-5,-7$. O último aumento ocorre de 4 para 5. Depois disso, só há perdas. Esta é uma prova que usa apenas valores inteiros.
+
+\subt{Pela curva, permitindo cortes entre as casas}
+Para usar uma derivada, estenda a sequência à função real $b(t)=t(10-t)$, com $0\leq t\leq10$. A curva passa por todos os pontos da tabela.
 \begin{center}
-\renewcommand{\arraystretch}{1.62}
-\begin{tabular}{@{}c c r r@{}}
-\toprule
-Cortes & $(x,y,z)$ & $xyz$ & Ordens distintas\\\midrule
-\bolas{1}{2}&$(1,1,8)$&8&3\\
-\bolas{1}{3}&$(1,2,7)$&14&6\\
-\bolas{1}{4}&$(1,3,6)$&18&6\\
-\bolas{1}{5}&$(1,4,5)$&20&6\\
-\bolas{2}{4}&$(2,2,6)$&24&3\\
-\bolas{2}{5}&$(2,3,5)$&30&6\\
-\bolas{2}{6}&$(2,4,4)$&32&3\\
-\bolas{3}{6}&$(3,3,4)$&\textbf{36}&3\\
-\midrule
-\multicolumn{2}{l}{8 trincas sem contar permutações}&&36\\
-\bottomrule
-\end{tabular}
+\begin{tikzpicture}[x=.98cm,y=.115cm]
+\draw[->] (-.3,0)--(10.7,0) node[right] {$t$};
+\draw[->] (0,-.3)--(0,29) node[above] {$b(t)$};
+\draw[dashed,gray] (0,25) node[left]{25}--(5,25)--(5,0);
+\draw[azul,thick,domain=0:10,samples=65] plot(\x,{\x*(10-\x)});
+\foreach \x in {1,...,9}{\fill[azul] (\x,{\x*(10-\x)}) circle[radius=2pt];}
+\foreach \x in {0,1,...,10}{\node[below] at (\x,0) {\small\x};}
+\fill[cobre] (5,25) circle[radius=3pt];\node[above right,cobre] at (5,25) {$(5,25)$};
+\end{tikzpicture}
 \end{center}
-Quando os três números diferem, há $3\cdot2\cdot1=6$ ordens. Quando dois coincidem, basta escolher onde fica o número diferente. Há três escolhas. Temos quatro trincas de cada tipo, o que confirma $4\cdot6+4\cdot3=36$.
+A derivada $b'(t)=10-2t$ é positiva antes de 5 e negativa depois de 5. Essa mudança de sinal garante o máximo. Como 5 é inteiro, também é um corte permitido. Com soma 9, o vértice estaria em $4{,}5$ e precisaríamos comparar os cortes 4 e 5.
 
-O número 36 apareceu duas vezes. Uma vez conta as soluções ordenadas. A outra é o maior produto. Com soma 9, por exemplo, temos $\binom82=28$ soluções e produto máximo $3^3=27$. Como provar o máximo sem montar outra tabela?
+\subt{Pela operação que queremos otimizar}
+Imagine um estoque com dez unidades de dois produtos, ao menos uma de cada tipo. Se cada unidade de um tipo puder ser combinada com qualquer unidade do outro, há $xy$ pares possíveis. Maximizar essa variedade é um problema de otimização inteira com restrição linear e objetivo quadrático após a substituição $y=10-x$.
+
+Se uma unidade do primeiro tipo custa 3 reais e uma do segundo custa 2, o custo é $C=3x+2y=20+x$. Minimizar esse custo é um problema linear inteiro. A melhor escolha passa a ser $(1,9)$, com custo de 21 reais. Com a mesma restrição, trocar a pergunta mudou a resposta.
 \newpage
-\tema{4}{Uma bolinha de cada vez}\label{sec:4}
+\tema{8}{Por que igualar os fatores funciona?}
+Ao final do vídeo, a pergunta sobre dez unidades se transforma em uma pergunta sobre médias. Podemos demonstrar o resultado para qualquer soma, mesmo sem desenhar a curva?
+
+\subt{Duas parcelas}
+Para $x,y\geq0$, o quadrado de uma diferença é não negativo. Desenvolvendo o quadrado, obtemos
+\[
+ 0\leq(\sqrt{x}-\sqrt{y})^2=x+y-2\sqrt{xy}
+ \quad\Longrightarrow\quad \sqrt{xy}\leq\frac{x+y}{2}.
+\]
+À esquerda está a média geométrica e à direita a média aritmética. A igualdade ocorre exatamente quando as raízes coincidem, isto é, quando $x=y$. Com soma 10, $\sqrt{xy}\leq5$, logo $xy\leq25$. Em $(5,5)$ atingimos a cota.
+
+\subt{O desafio do vídeo, de duas parcelas para três}
+Parece mais fácil passar primeiro a quatro. Aplique a desigualdade a cada par e depois às duas médias aritméticas. Para $a,b,c,d>0$,
+\[
+ (abcd)^{1/4}=\sqrt{\sqrt{ab}\sqrt{cd}}
+ \leq\sqrt{\frac{a+b}{2}\frac{c+d}{2}}
+ \leq\frac{a+b+c+d}{4}.
+\]
+Queremos eliminar $d$ sem alterar a média das três parcelas originais. Escolha $d=m=(a+b+c)/3$. Como $a+b+c=3m$, a média das quatro continua sendo $m$. Logo,
+\[
+ (abcm)^{1/4}\leq m
+ \quad\Longrightarrow\quad abcm\leq m^4
+ \quad\Longrightarrow\quad \sqrt[3]{abc}\leq m.
+\]
+Dividimos por $m$ porque $m>0$. Para haver igualdade, os elementos de cada par devem coincidir e as médias dos dois pares também. Isso equivale a $a=b=c$.
+
+\subt{O argumento para qualquer número de parcelas}
+A mesma ideia de agrupar funciona para duas metades de tamanho $s$. Se a desigualdade vale para $s$ termos, a média geométrica de $2s$ termos é a raiz quadrada do produto das médias geométricas das metades. Substituindo cada uma pela respectiva média aritmética e aplicando o caso de dois termos, chegamos à média aritmética geral. Assim alcançamos $2,4,8,16,\ldots$ termos.
+
+Para $k$ termos positivos com média $m$, escolha uma potência de dois $p\geq k$. Complete a lista com $p-k$ cópias de $m$. A média permanece $m$, de modo que
+\[
+ (x_1\cdots x_k)m^{p-k}\leq m^p
+ \quad\Longrightarrow\quad
+ \sqrt[k]{x_1\cdots x_k}\leq m=\frac{x_1+\cdots+x_k}{k}.
+\]
+A igualdade em cada agrupamento exige que todos os termos coincidam. Se houver um zero, o produto é zero e a igualdade requer que todos sejam zero. Resta investigar o que fazer quando a média não é inteira e os grupos precisam ser inteiros.
+\newpage
+\tema{9}{Uma bolinha de cada vez}\label{sec:4}
 A desigualdade entre as médias aritmética e geométrica (MA--MG) [2] fornece um primeiro limite. Para $x,y,z>0$ com soma 10,
 \[
  \sqrt[3]{xyz}\leq\frac{x+y+z}{3}=\frac{10}{3},
@@ -228,7 +391,7 @@ Se a menor parcela fosse 2 ou menos, as outras duas seriam no máximo 3 e a soma
 \]
 Há um único máximo a menos de permutações. Com a ordem preservada, ele ocorre em $(3,3,4)$, $(3,4,3)$ e $(4,3,3)$. Em cada caso os grupos ficam tão próximos quanto a soma permite.
 \newpage
-\tema{5}{De dez bolinhas a um total qualquer}
+\tema{10}{De dez bolinhas a um total qualquer}
 Imagine agora 17 bolinhas e cinco grupos. Distribua três bolinhas a cada grupo. Sobram duas. Colocá-las juntas daria $(3,3,3,3,5)$, configuração que ainda admite uma transferência vantajosa. Colocá-las em grupos diferentes dá $(3,3,3,4,4)$, com produto $3^3\cdot4^2=432$.
 
 \subt{Quantas distribuições ordenadas existem?}
@@ -258,8 +421,10 @@ Pela unicidade do quociente e do resto, $m=q$ e $s=r$. Toda lista com esses tama
 \textbf{Para experimentar.} Reparta 11 bolinhas em quatro grupos. Antes de desenhar, preveja o maior produto e quantas listas o realizam. Confira escolhendo a posição do único grupo menor.
 
 \textbf{Conferência.} Como $11=4\cdot2+3$, os grupos têm tamanhos $2,3,3,3$. O produto é $2\cdot3^3=54$ e há quatro posições para o grupo de duas bolinhas.
+
+\textbf{Uma última mudança de hipótese.} Se $x$ e $y$ puderem ser complexos, ainda faz sentido falar em maior produto? Mesmo exigindo produto real, $x=5+it$ e $y=5-it$ têm soma 10 e produto $25+t^2$ para todo $t$ real. Já não há máximo. A hipótese sobre o domínio sustentava a conclusão.
 \newpage
-\tema{6}{Duas leituras da simetria}
+\tema{11}{Duas leituras da simetria}
 Esta página é opcional. A primeira leitura explica por que funcionou a contagem por reflexão. A segunda volta às matrizes da página~\pageref{sec:1}.
 
 \subt{Contar pelas configurações que ficam paradas}
@@ -293,4 +458,3 @@ Os vetores $(1,1)$ e $(1,-1)$ produzem os autovalores $w$ e $-w$. O índice cent
 
 {\small\textbf{Leituras.} [1] Cameron, P. J. \emph{Combinatorics: Topics, Techniques, Algorithms}. Cambridge University Press, 1994. \quad [2] Steele, J. M. \emph{The Cauchy--Schwarz Master Class}. Cambridge University Press, 2004, cap. 2 (MA--MG).}
 \end{document}
-

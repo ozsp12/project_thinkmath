@@ -1,4 +1,4 @@
-# Backlog de ideias
+# ThinkMath · Backlog de ideias
 
 Estas notas servem de ponto de partida para as explorações em vídeo. Uma mesma pergunta pode levar a vários episódios.
 
