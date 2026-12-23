@@ -1,11 +1,14 @@
-% Compilar com XeLaTeX (duas vezes) ou Tectonic.
+% Compilar com pdfLaTeX (duas vezes).
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\definecolor{cobre}{HTML}{A43F19}
 \usepackage{amsmath,booktabs,fancyhdr,xcolor,hyperref}
 \definecolor{azul}{HTML}{135B68}
 \hypersetup{colorlinks=true,allcolors=azul,pdftitle={Sete problemas de desigualdades},pdfauthor={Osvaldo L. Santos-Pereira}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{azul} ÁLGEBRA \quad / \quad NOTAS DE AULA}
+\fancyhead[L]{\small\color{azul} \sffamily MATHTHINK \quad / \quad NOTAS DE AULA}
 \fancyhead[R]{\small\itshape Sete problemas de desigualdades}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\footrulewidth}{.4pt}
@@ -17,6 +20,66 @@
 \newcommand{\ideia}[1]{\par\medskip{\color{azul}\textbf{Para levar.} #1\par}}
 \newcommand{\perg}[1]{\par\emph{#1}\par}
 \begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Sete problemas de desigualdades}{capa}
+{\large\sffamily\bfseries\color{azul} MATHTHINK \hfill NOTAS DE AULA\par}
+\medskip{\color{azul}\hrule}
+\vspace{2.2cm}
+{\fontsize{28}{35}\selectfont\bfseries Sete problemas de desigualdades\par}
+\bigskip
+\begin{minipage}{.94\linewidth}\Large\itshape Quando vale a pena tornar as variáveis iguais?\end{minipage}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a/\b in {0/1/9,5.9/2/8,11/5/5}{
+    \draw[azul,fill=azul!8,line width=1pt] (\x,0) rectangle ++({.5*\b},{.5*\a});
+    \node[below] at ({\x+.25*\b},-.15) {$\a\times\b$};}
+\end{tikzpicture}
+\end{center}
+\vfill
+{\Large\bfseries Osvaldo L. Santos-Pereira, PhD\par}
+Instituto de Física, Universidade Federal do Rio de Janeiro\par
+\medskip{\color{azul}\hrule}
+\medskip
+{\small\sffamily\href{https://www.youtube.com/@ozlsp12}{YouTube educacional \quad @ozlsp12}\hfill\href{https://github.com/ozsp12/project_maththink}{Notas da série no GitHub}}
+\clearpage
+\begingroup\linespread{1.12}\selectfont
+\pdfbookmark[1]{Sobre o autor}{autor}
+{\sffamily\color{azul}\bfseries\Large Sobre o autor\par}
+\medskip
+{\LARGE\bfseries Osvaldo L. Santos-Pereira, PhD\par}
+Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)\par
+\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\quad $\cdot$ \quad
+ORCID \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}
+\par\medskip
+{\color{azul}\hrule}
+\medskip
+{\large\bfseries\color{azul} Atuação profissional\par}
+\textit{Forward Deployed Engineer}, consultor em inteligência artificial e cientista de dados, Osvaldo L. Santos-Pereira trabalha com equipes de negócio e de engenharia para transformar problemas operacionais em soluções que possam ser testadas e usadas no dia a dia. Seu trabalho começa pela definição da decisão que se pretende apoiar e dos dados necessários para avaliá-la. A partir daí, desenvolve modelos preditivos, acompanha sua implantação e verifica como se comportam em produção.
+
+Ao longo de cerca de quinze anos no setor privado, atuou em finanças, saúde, educação, tecnologia e indústria. Como consultor e líder técnico, orientou equipes de ciência de dados na escolha de métodos estatísticos, na avaliação de modelos e na integração de sistemas de inteligência artificial às operações das empresas.
+
+\medskip
+{\large\bfseries\color{azul} Pesquisa e docência\par}
+Como pesquisador, estuda gravitação, cosmologia e física computacional. Também aplica métodos da física estatística à análise de dados econômicos. É doutor em Física pela UFRJ, bacharel e mestre em Física pela Universidade Estadual de Campinas (Unicamp) e tem MBA em Big Data e Analytics pela Universidade de São Paulo (USP).
+
+Como professor convidado em cursos de pós-graduação da Faculdade Sírio-Libanês e da Faculdade Israelita de Ciências da Saúde Albert Einstein, lecionou inteligência artificial, ciência de dados, bioestatística e métodos quantitativos em saúde.
+
+\medskip
+{\large\bfseries\color{azul} Canais e perfis\par}
+{\small\renewcommand{\arraystretch}{1.55}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Redes profissionais e sociais & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad \href{https://github.com/ozsp12}{GitHub}\quad \href{https://x.com/ozsp12}{X (@ozsp12)}\\
+YouTube & \href{https://www.youtube.com/@ozlsp12}{Educacional (@ozlsp12)}\quad \href{https://www.youtube.com/@olsp1982}{Pesquisa (@olsp1982)}\\
+Textos e ensaios & \href{https://olsp1982.substack.com/}{Substack}\quad \href{https://medium.com/@ozsp12}{Medium}\\
+Publicações & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad \href{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{ResearchGate}\quad \href{https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100}{SSRN}\\
+Perfil acadêmico & \href{https://ozsp12.github.io/}{Página pessoal}\quad \href{https://lattes.cnpq.br/6730251976463283}{Currículo Lattes}\\
+\bottomrule
+\end{tabular*}}
+\par\endgroup
+\clearpage
+
 {\huge\bfseries Sete problemas de desigualdades\par}
 {\large Osvaldo L. Santos-Pereira\par}
 {\small Instituto de Física, Universidade Federal do Rio de Janeiro\par}

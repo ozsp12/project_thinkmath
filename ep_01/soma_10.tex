@@ -8,7 +8,7 @@
 \definecolor{cobre}{HTML}{A43F19}
 \hypersetup{colorlinks=true,allcolors=azul,pdftitle={Dez bolinhas e o maior produto},pdfauthor={Osvaldo L. Santos-Pereira}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{azul}\sffamily MATHTHINK \quad / \quad NOTAS DE AULA}
+\fancyhead[L]{\small\color{azul}\sffamily MATHTHINK \quad / \quad EP 01}
 \fancyhead[R]{\small\itshape Dez bolinhas e o maior produto}
 \fancyfoot[C]{\thepage}\renewcommand{\footrulewidth}{.4pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -26,11 +26,75 @@ i\backslash j&0&1&2&3&4&5&6&7&8&9&10\\\hline
 #1
 \end{array}$\end{center}}
 \begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Dez bolinhas e o maior produto}{capa}
+{\large\sffamily\bfseries\color{azul} MATHTHINK \hfill EP 01\par}
+\medskip{\color{azul}\hrule}
+\vspace{2.2cm}
+{\fontsize{28}{35}\selectfont\bfseries Dez bolinhas e o maior produto\par}
+\bigskip
+\begin{minipage}{.94\linewidth}\Large\itshape Como dividir dez unidades em grupos inteiros para que o produto seja o maior possível?\end{minipage}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {1,...,10}{
+  \fill[azul] (\i,1.1) circle (0.22);
+  \fill[azul] (\i,-1.1) circle (0.22);}
+  \foreach \x/\y in {5.5/1.1,3.5/-1.1,6.5/-1.1}
+  \draw[cobre,line width=2pt] (\x,\y-0.56)--(\x,\y+0.56);
+  \node[anchor=west] at (10.8,1.1) {\Large $5\cdot5$};
+  \node[anchor=west] at (10.8,-1.1) {\Large $3\cdot3\cdot4$};
+\end{tikzpicture}
+\end{center}
+\vfill
+{\Large\bfseries Osvaldo L. Santos-Pereira, PhD\par}
+Instituto de Física, Universidade Federal do Rio de Janeiro\par
+\medskip{\color{azul}\hrule}
+\medskip
+{\small\sffamily\href{https://www.youtube.com/@ozlsp12}{YouTube educacional \quad @ozlsp12}\hfill\href{https://github.com/ozsp12/project_maththink}{Notas da série no GitHub}}
+\clearpage
+\begingroup\linespread{1.12}\selectfont
+\pdfbookmark[1]{Sobre o autor}{autor}
+{\sffamily\color{azul}\bfseries\Large Sobre o autor\par}
+\medskip
+{\LARGE\bfseries Osvaldo L. Santos-Pereira, PhD\par}
+Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)\par
+\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\quad $\cdot$ \quad
+ORCID \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}
+\par\medskip
+{\color{azul}\hrule}
+\medskip
+{\large\bfseries\color{azul} Atuação profissional\par}
+\textit{Forward Deployed Engineer}, consultor em inteligência artificial e cientista de dados, Osvaldo L. Santos-Pereira trabalha com equipes de negócio e de engenharia para transformar problemas operacionais em soluções que possam ser testadas e usadas no dia a dia. Seu trabalho começa pela definição da decisão que se pretende apoiar e dos dados necessários para avaliá-la. A partir daí, desenvolve modelos preditivos, acompanha sua implantação e verifica como se comportam em produção.
+
+Ao longo de cerca de quinze anos no setor privado, atuou em finanças, saúde, educação, tecnologia e indústria. Como consultor e líder técnico, orientou equipes de ciência de dados na escolha de métodos estatísticos, na avaliação de modelos e na integração de sistemas de inteligência artificial às operações das empresas.
+
+\medskip
+{\large\bfseries\color{azul} Pesquisa e docência\par}
+Como pesquisador, estuda gravitação, cosmologia e física computacional. Também aplica métodos da física estatística à análise de dados econômicos. É doutor em Física pela UFRJ, bacharel e mestre em Física pela Universidade Estadual de Campinas (Unicamp) e tem MBA em Big Data e Analytics pela Universidade de São Paulo (USP).
+
+Como professor convidado em cursos de pós-graduação da Faculdade Sírio-Libanês e da Faculdade Israelita de Ciências da Saúde Albert Einstein, lecionou inteligência artificial, ciência de dados, bioestatística e métodos quantitativos em saúde.
+
+\medskip
+{\large\bfseries\color{azul} Canais e perfis\par}
+{\small\renewcommand{\arraystretch}{1.55}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Redes profissionais e sociais & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad \href{https://github.com/ozsp12}{GitHub}\quad \href{https://x.com/ozsp12}{X (@ozsp12)}\\
+YouTube & \href{https://www.youtube.com/@ozlsp12}{Educacional (@ozlsp12)}\quad \href{https://www.youtube.com/@olsp1982}{Pesquisa (@olsp1982)}\\
+Textos e ensaios & \href{https://olsp1982.substack.com/}{Substack}\quad \href{https://medium.com/@ozsp12}{Medium}\\
+Publicações & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad \href{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{ResearchGate}\quad \href{https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100}{SSRN}\\
+Perfil acadêmico & \href{https://ozsp12.github.io/}{Página pessoal}\quad \href{https://lattes.cnpq.br/6730251976463283}{Currículo Lattes}\\
+\bottomrule
+\end{tabular*}}
+\par\endgroup
+\clearpage
+
 {\LARGE\bfseries Dez bolinhas e o maior produto\par}
 {\large Osvaldo L. Santos-Pereira\par}
 {\small Instituto de Física, Universidade Federal do Rio de Janeiro\par}
 \medskip
-\tema{1}{Onde estão os pares que somam 10?}
+\tema{1}{Onde estão os pares que somam 10?}\label{sec:1}
 Os pares $(1,9)$, $(2,8)$ e $(5,5)$ têm soma 10. Seus produtos são 9, 16 e 25. Mas será que deixamos escapar algum par melhor? Antes de tentar uma prova, vamos desenhar todas as possibilidades.
 
 Comecemos admitindo o zero. Em uma grade, marque com 1 cada encontro da linha $i$ com a coluna $j$ em que $i+j=10$. Nos outros lugares, escreva 0. Essa é a matriz indicadora $A$ da condição de soma.
@@ -96,7 +160,7 @@ Com nove bolinhas, o centro cai sobre a quinta bolinha. Os cortes mais próximos
 \]
 O melhor corte é o mais próximo de $n/2$. Há $n-1$ cortes ordenados e $\lfloor n/2\rfloor$ escolhas com $x\leq y$. O símbolo $\lfloor u\rfloor$ indica o maior inteiro que não ultrapassa $u$.
 \newpage
-\tema{3}{Duas divisórias, três parcelas}
+\tema{3}{Duas divisórias, três parcelas}\label{sec:3}
 Vamos repartir as mesmas dez bolinhas em três grupos positivos. Marque dois espaços diferentes entre os nove disponíveis. Um corte depois da segunda bolinha e outro depois da quinta produzem
 \[
  \bolas{2}{5}\qquad (2,3,5).
@@ -131,7 +195,7 @@ Quando os três números diferem, há $3\cdot2\cdot1=6$ ordens. Quando dois coin
 
 O número 36 apareceu duas vezes. Uma vez conta as soluções ordenadas. A outra é o maior produto. Com soma 9, por exemplo, temos $\binom82=28$ soluções e produto máximo $3^3=27$. Como provar o máximo sem montar outra tabela?
 \newpage
-\tema{4}{Uma bolinha de cada vez}
+\tema{4}{Uma bolinha de cada vez}\label{sec:4}
 A desigualdade entre as médias aritmética e geométrica (MA--MG) [2] fornece um primeiro limite. Para $x,y,z>0$ com soma 10,
 \[
  \sqrt[3]{xyz}\leq\frac{x+y+z}{3}=\frac{10}{3},
@@ -174,7 +238,7 @@ Sejam $n$ e $k$ inteiros com $1\leq k\leq n$. Os $k$ grupos positivos precisam d
 \[
  N(n,k)=\binom{n-1}{k-1}.
 \]
-As listas ordenadas são chamadas de \emph{composições} de $n$ em $k$ partes. Quando ignoramos a ordem, obtemos \emph{partições} em $k$ partes. As oito linhas da tabela da página 3 são as partições de 10 em três partes positivas.
+As listas ordenadas são chamadas de \emph{composições} de $n$ em $k$ partes. Quando ignoramos a ordem, obtemos \emph{partições} em $k$ partes. As oito linhas da tabela da página~\pageref{sec:3} são as partições de 10 em três partes positivas.
 
 \subt{Quanto vale o maior produto?}
 Escreva a divisão com resto $n=kq+r$, com $0\leq r<k$. O quociente $q$ conta quantas bolinhas cada grupo recebe na divisão inicial. O resto $r$ conta quantos grupos recebem uma bolinha a mais.
@@ -185,7 +249,7 @@ Escreva a divisão com resto $n=kq+r$, com $0\leq r<k$. O quociente $q$ conta qu
 \]
 A igualdade ocorre exatamente nas permutações da lista formada por $k-r$ parcelas iguais a $q$ e $r$ parcelas iguais a $q+1$.
 
-\textbf{Demonstração.} Há um número finito e positivo de listas, portanto existe uma que maximiza o produto. Seja $m$ sua menor parcela. Pela transferência da página 4, todas as parcelas valem $m$ ou $m+1$. Se $s$ delas valem $m+1$, existe pelo menos uma igual a $m$, de modo que $0\leq s<k$. Somando,
+\textbf{Demonstração.} Há um número finito e positivo de listas, portanto existe uma que maximiza o produto. Seja $m$ sua menor parcela. Pela transferência da página~\pageref{sec:4}, todas as parcelas valem $m$ ou $m+1$. Se $s$ delas valem $m+1$, existe pelo menos uma igual a $m$, de modo que $0\leq s<k$. Somando,
 \[
  n=(k-s)m+s(m+1)=km+s.
 \]
@@ -198,7 +262,7 @@ Pela unicidade do quociente e do resto, $m=q$ e $s=r$. Toda lista com esses tama
 \textbf{Conferência.} Como $11=4\cdot2+3$, os grupos têm tamanhos $2,3,3,3$. O produto é $2\cdot3^3=54$ e há quatro posições para o grupo de duas bolinhas.
 \newpage
 \tema{6}{Duas leituras da simetria}
-Esta página é opcional. A primeira leitura explica por que funcionou a contagem por reflexão. A segunda volta às matrizes da primeira página.
+Esta página é opcional. A primeira leitura explica por que funcionou a contagem por reflexão. A segunda volta às matrizes da página~\pageref{sec:1}.
 
 \subt{Contar pelas configurações que ficam paradas}
 Uma troca de posições deixa $(1,1,8)$ inalterada se trocar as duas primeiras entradas. Já $(1,2,7)$ só fica inalterada quando mantemos todas as posições. Isso explica por que dividir as 36 listas por 6 daria uma resposta errada.
