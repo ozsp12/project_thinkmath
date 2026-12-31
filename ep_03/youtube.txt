@@ -1,0 +1,59 @@
+Triângulo equilátero: qual é o lugar geométrico de C? | Think Math #03
+
+Considere um triângulo equilátero ABC em que o vértice A permanece fixo e o vértice B percorre uma reta r. Qual é o lugar geométrico do vértice C?
+
+Neste terceiro episódio da série Think Math, resolvo o problema por meio da geometria analítica e do produto escalar. Escolho um sistema de coordenadas, escrevo as condições de igualdade dos lados e do ângulo de 60°, elimino uma das incógnitas e obtenho a equação vetorial da trajetória. Ao final, uma animação ilustra o resultado.
+
+O problema é uma oportunidade para discutir a diferença entre intuição geométrica e demonstração matemática. Recomendo tentar resolvê-lo com papel e caneta antes de assistir à dedução.
+
+CAPÍTULOS
+
+00:00 – Enunciado e lugar geométrico
+01:42 – Sistema de referência e parametrização de B
+02:51 – Vetores AB e AC e igualdade dos lados
+03:36 – Produto escalar e ângulo de 60°
+04:52 – Isolamento da coordenada y e substituição
+07:05 – Revisão da álgebra e fatoração
+09:09 – Completando o quadrado e obtendo as duas soluções
+10:19 – Solução positiva e coordenadas de C
+11:54 – Equação vetorial da reta
+13:59 – Discussão da solução negativa e da simetria
+15:14 – Recálculo do ramo negativo
+17:04 – Intuição geométrica e demonstração
+17:55 – Interpretação por rotações planas e variação dos lados
+19:05 – Animação do lugar geométrico
+19:54 – Materiais de apoio e mensagem final
+
+NOTAS E CORREÇÕES
+
+1. Em 01:00 e 01:26, a analogia com um movimento rígido é imprecisa: o comprimento dos lados é ℓ(t) = √(a² + t²). O triângulo preserva a forma equilátera, mas sua escala varia, conforme discutido ao final do vídeo.
+
+2. A expansão correta contém o termo misto −4xt(a² + t²). A eliminação resulta em (2x − t)² = 3a². A revisão da conta está incorporada à demonstração.
+
+3. As duas soluções são C₊(t) = (t/2 + √3a/2, a/2 + √3t/2) e C₋(t) = (t/2 − √3a/2, a/2 − √3t/2). As retas y = √3x − a e y = −√3x − a são simétricas em relação ao eixo y. A reflexão de C₊(t) é C₋(−t), não necessariamente C₋(t). Para uma orientação fixa, apenas uma das retas é percorrida.
+
+4. Em 17:55, a interpretação alternativa envolve uma rotação de 60° no plano em torno de A. Não é necessário recorrer ao formalismo tridimensional.
+
+A origem da questão em provas ou simulados não foi confirmada.
+
+REFERÊNCIAS
+
+[1] Strang, G.; Herman, E. Calculus, Volume 3. OpenStax, 2016. Seção 2.3: The Dot Product.
+https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product
+
+[2] Strang, G.; Herman, E. Calculus, Volume 3. OpenStax, 2016. Seção 2.5: Equations of Lines and Planes in Space.
+https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space
+
+MATERIAIS DE APOIO
+
+Nota de aula em PDF:
+https://github.com/ozsp12/project_thinkmath/blob/main/ep_03/lugar_geometrico.pdf
+
+Arquivos do episódio:
+https://github.com/ozsp12/project_thinkmath/tree/main/ep_03
+
+Playlist: Think Math
+Osvaldo L. Santos-Pereira
+https://www.youtube.com/@ozlsp12
+
+#ThinkMath #Matemática #GeometriaAnalítica #LugarGeométrico #TriânguloEquilátero

@@ -1,0 +1,480 @@
+% ThinkMath: configuração editorial de ep_01/soma_10.tex.
+% Compilar duas vezes com pdfLaTeX. As figuras são desenhadas no próprio arquivo.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,booktabs,tikz,fancyhdr,float}
+\usetikzlibrary{arrows.meta}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{azul}{HTML}{125965}
+\definecolor{cobre}{HTML}{A43F19}
+\hypersetup{colorlinks=true,allcolors=black,pdftitle={Triângulo equilátero: qual é o lugar geométrico de C?},pdfauthor={Osvaldo L. Santos-Pereira}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul}\sffamily ThinkMath \quad / \quad EP 03}
+\fancyhead[R]{\small\itshape O lugar geométrico de C}
+\fancyfoot[C]{\thepage}\renewcommand{\footrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\needspace}[1]{\par\penalty-100\begingroup\dimen0=#1\relax\advance\dimen0 by -\pagegoal\advance\dimen0 by \pagetotal\ifdim\dimen0>0pt\newpage\fi\endgroup}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newcommand{\tema}[2]{\par\addvspace{11pt}\needspace{4\baselineskip}\pdfbookmark[1]{#2}{t#1}{\Large\bfseries\color{azul}#1\quad #2\par}\nobreak}
+\newcommand{\subt}[1]{\par\addvspace{7pt}\needspace{3\baselineskip}{\large\bfseries\color{azul}#1\par}\nobreak}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}[2]{\begin{equation}\label{eq:#1}#2\end{equation}}
+\newcommand{\rE}[1]{Eq.~\eqref{eq:#1}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabela}
+\renewcommand{\refname}{\color{azul}Referências}
+% Tríptico de movimentos: #1=+1 ou -1, #2=nome da reta.
+\newcommand{\trajtriptych}[2]{%
+\begin{tikzpicture}[x=.88cm,y=.88cm,>=Stealth,every node/.style={font=\small}]
+\foreach \k/\offset in {0/0,1/5.13,2/10.26}{
+\begin{scope}[xshift=\offset cm]
+\begin{scope}[xscale=#1]
+\pgfmathtruncatemacro{\ttt}{#1*\k}
+\coordinate (A) at (0,2);
+\coordinate (B) at (\k,0);
+\coordinate (C) at ({\k/2+sqrt(3)},{1+sqrt(3)*\k/2});
+\draw[black!20,rounded corners=1pt] (-.85,-.85) rectangle (4.02,3.96);
+\node at (1.58,3.69) {$t=\ttt$};
+\draw[black!75] (-.65,0)--(3.72,0);
+\draw[->,black!75] (0,0)--(0,3.18);
+\draw[azul,line width=.85pt,fill=azul!9] (A)--(B)--(C)--cycle;
+\draw[cobre,dashed,line width=.85pt] ({1.72/sqrt(3)},-.28)--({5.12/sqrt(3)},3.12);
+\foreach \j in {0,1,2}{
+\ifnum\j<\k
+\fill[cobre!45] ({\j/2+sqrt(3)},{1+sqrt(3)*\j/2}) circle (1.15pt);
+\fi
+}
+\fill[azul] (A) circle(1.65pt);
+\fill[azul] (B) circle(1.65pt);
+\fill[cobre] (C) circle(1.85pt);
+\ifnum#1=1
+ \node[anchor=east,inner sep=1pt] at (-.14,2) {$A$};
+ \node[anchor=west,inner sep=1pt,text=cobre] at ({\k/2+sqrt(3)+.22},{1+sqrt(3)*\k/2-.06}) {$C$};
+ \node[cobre,anchor=west,inner sep=1pt] at (3.27,3.15) {$#2$};
+\else
+ \node[anchor=west,inner sep=1pt] at (-.14,2) {$A$};
+ \node[anchor=east,inner sep=1pt,text=cobre] at ({\k/2+sqrt(3)+.22},{1+sqrt(3)*\k/2-.06}) {$C$};
+ \node[cobre,anchor=east,inner sep=1pt] at (3.27,3.15) {$#2$};
+\fi
+\node[inner sep=1pt] at (\k,-.31) {$B$};
+\node[inner sep=1pt] at (3.57,.25) {$r$};
+\ifnum\k<2
+\draw[azul,->] ({\k+.27},-.65)--({\k+1.0},-.65);
+\fi
+\end{scope}
+\end{scope}
+}
+\end{tikzpicture}%
+}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Triângulo equilátero: qual é o lugar geométrico de C?}{capa}
+{\large\sffamily\bfseries\color{azul} ThinkMath \hfill EP 03\par}
+\medskip{\color{azul}\hrule}
+\vspace{2.2cm}
+{\fontsize{28}{35}\selectfont\bfseries Triângulo equilátero:\\qual é o lugar geométrico de $C$?\par}
+\bigskip
+\begin{minipage}{.94\linewidth}\Large\itshape Um vértice está fixo e outro desliza sobre uma reta. Que trajetória descreve o terceiro vértice?\end{minipage}
+\vfill
+\begin{center}
+\begin{tikzpicture}[scale=2.8,>=Stealth]
+\coordinate (A) at (0,2);
+\coordinate (B0) at (0,0);
+\coordinate (C0) at ({sqrt(3)},1);
+\coordinate (B1) at (1,0);
+\coordinate (C1) at ({.5+sqrt(3)},{1+sqrt(3)/2});
+\coordinate (B) at (2,0);
+\coordinate (C) at ({1+sqrt(3)},{1+sqrt(3)});
+\draw[azul!35,line width=.85pt] (A)--(B0)--(C0)--cycle;
+\draw[azul!55,line width=.85pt] (A)--(B1)--(C1)--cycle;
+\draw[azul,fill=azul!8,fill opacity=.6,line width=1.2pt] (A)--(B)--(C)--cycle;
+\draw[azul,thick] (-.55,0)--(3.6,0) node[right] {$r$};
+\draw[azul,thick,->] (2.15,.12)--(2.9,.12);
+\foreach \p in {A,B} \fill[azul] (\p) circle (2pt);
+\foreach \p in {C0,C1} \fill[cobre!45] (\p) circle (1.4pt);
+\fill[cobre] (C) circle (2pt);
+\node[left] at (A) {\Large $A$};
+\node[below] at (B) {\Large $B$};
+\node[above right,cobre] at (C) {\Large $C$};
+\end{tikzpicture}
+\end{center}
+\vfill
+{\color{azul}\hrule}
+\clearpage
+
+% Contracapa: identificação do autor e links, sem texto biográfico.
+\pdfbookmark[1]{Autor e canais}{autor}
+\begingroup
+\setlength{\parskip}{6pt}
+{\large\bfseries\sffamily\color{azul} Autor\par}
+\medskip
+{\LARGE\bfseries Osvaldo L. Santos-Pereira, PhD\par}
+Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)\par
+\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\par
+ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}\par
+\medskip{\color{azul}\hrule}
+
+\vfill
+{\large\bfseries\color{azul} Perfis profissionais\par}
+\medskip
+{\renewcommand{\arraystretch}{1.8}
+\begin{tabular*}{\linewidth}{@{}p{.30\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
+\toprule
+LinkedIn & \href{https://www.linkedin.com/in/ozsp12}{linkedin.com/in/ozsp12}\\
+GitHub & \href{https://github.com/ozsp12}{github.com/ozsp12}\\
+Página pessoal & \href{https://ozsp12.github.io/}{ozsp12.github.io}\\
+\bottomrule
+\end{tabular*}}
+
+\vfill
+{\large\bfseries\color{azul} Perfis acadêmicos e publicações\par}
+\medskip
+{\renewcommand{\arraystretch}{1.8}
+\begin{tabular*}{\linewidth}{@{}p{.30\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
+\toprule
+Currículo Lattes & \href{https://lattes.cnpq.br/6730251976463283}{lattes.cnpq.br/6730251976463283}\\
+Google Scholar & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Perfil de publicações e citações}\\
+ResearchGate & \href{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{Perfil de pesquisa}\\
+SSRN & \href{https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100}{Perfil de autor}\\
+\bottomrule
+\end{tabular*}}
+
+\vfill
+{\large\bfseries\color{azul} Redes sociais e divulgação\par}
+\medskip
+{\renewcommand{\arraystretch}{1.8}
+\begin{tabular*}{\linewidth}{@{}p{.30\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
+\toprule
+YouTube educacional & \href{https://www.youtube.com/@ozlsp12}{youtube.com/@ozlsp12}\\
+YouTube pesquisa & \href{https://www.youtube.com/@olsp1982}{youtube.com/@olsp1982}\\
+Substack & \href{https://olsp1982.substack.com/}{olsp1982.substack.com}\\
+Medium & \href{https://medium.com/@ozsp12}{medium.com/@ozsp12}\\
+X (Twitter) & \href{https://x.com/ozsp12}{x.com/ozsp12}\\
+\bottomrule
+\end{tabular*}}
+
+\vfill
+{\large\bfseries\color{azul} Material da série\par}
+\href{https://github.com/ozsp12/project_thinkmath}{github.com/ozsp12/project\_thinkmath}\par
+\par\endgroup
+\clearpage
+
+{\LARGE\bfseries Triângulo equilátero: qual é o lugar geométrico de $C$?\par}
+\medskip
+\textit{Investigamos o lugar geométrico do terceiro vértice de um triângulo equilátero quando um vértice permanece fixo e outro percorre uma reta. A resolução usa somente geometria analítica, álgebra elementar e o produto escalar.}
+
+\setlength{\parskip}{6pt}\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}\setlength{\abovedisplayshortskip}{5pt plus 1pt}\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\tema{1}{Enunciado e sistema de referência}
+Seja $r$ uma reta do plano e $A$ um ponto fixo que não pertence a $r$. Para cada posição de $B$ sobre $r$, constrói-se um triângulo equilátero $ABC$, mantendo a mesma orientação. Determine o lugar geométrico de $C$ quando $B$ percorre toda a reta $r$.
+
+Escolhemos um sistema cartesiano ortonormal no qual $r$ coincide com o eixo horizontal e a origem $O$ é a projeção ortogonal de $A$ sobre $r$. Orientamos o eixo vertical de modo que $A$ fique acima da reta. Assim,
+\E{coords}{A=(0,a),\quad B=(t,0),\quad C=(x,y),\qquad a>0,\quad t\in\R.}
+O número $a$ é a distância fixa de $A$ à reta; $t$ é um parâmetro real que determina a posição de $B$. Quando $t$ percorre $\R$, o ponto $B$ percorre toda a reta, sempre na direção do eixo horizontal. As coordenadas $x$ e $y$ de $C$ dependem de $t$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.58,>=Stealth]
+\coordinate (A) at (0,2);
+\coordinate (B) at (2,0);
+\coordinate (C) at ({1+sqrt(3)},{1+sqrt(3)});
+\draw[->] (-1.2,0)--(4.5,0) node[right] {$x$};
+\draw[->] (0,-.45)--(0,3.45) node[above] {$y$};
+\draw[azul,very thick,fill=azul!8] (A)--(B)--(C)--cycle;
+\draw[->,cobre,thick] (2.45,0)--(3.45,0) ;
+\draw[thin] (0,.13)--(.13,.13)--(.13,0);
+\foreach \p in {A,B} \fill[azul] (\p) circle (1.5pt);
+\fill[cobre] (C) circle (1.5pt);
+\node[above left] at (A) {$A=(0,a)$};
+\node[below left] at (B) {$B=(t,0)$};
+\node[above right] at (C) {$C=(x,y)$};
+\node[below left] at (0,0) {$O$};
+\node[above] at (4,0) {$r$};
+\draw (A) ++(-45:.44) arc[start angle=-45,end angle=15,radius=.44];
+\node at (.69,1.83) {$60^\circ$};
+\end{tikzpicture}
+\caption{Escolha dos eixos e configuração do triângulo para uma posição de $B$. As escalas dos eixos são iguais ($a=t=2$ no desenho).}
+\label{fig:config}
+\end{figure}
+
+A Figura~\ref{fig:config} mostra uma configuração particular. Os três lados são iguais em cada posição, mas vão mudando de comprimento conforme $B$ se afasta de $O$. Como $A$ permanece fixo, basta determinar as duas coordenadas de $C$ em função de $t$.
+
+\tema{2}{Demonstração vetorial}
+Para encontrar $x$ e $y$, utilizaremos duas relações: a igualdade dos comprimentos $AB$ e $AC$ e o ângulo de $60^\circ$ entre esses lados. Eliminaremos $y$ para obter uma equação em $x$. Depois de determinar as coordenadas de $C$, verificaremos a igualdade do terceiro lado, confirmando que as soluções correspondem a triângulos equiláteros.
+\subt{Igualdade dos lados e produto escalar}
+Um vetor que liga dois pontos é obtido subtraindo as coordenadas do ponto inicial das coordenadas da sua extremidade. Subtraindo $A=(0,a)$ de $B=(t,0)$ e de $C=(x,y)$, respectivamente, obtemos
+\E{vetores}{\overrightarrow{AB}=(t,-a),\qquad \overrightarrow{AC}=(x,y-a).}
+A norma de um vetor no plano é a raiz quadrada da soma dos quadrados de suas componentes. Como o triângulo é equilátero, $\norm{\overrightarrow{AB}}=\norm{\overrightarrow{AC}}$. Elevando essa igualdade ao quadrado e aplicando a expressão cartesiana da norma euclidiana \cite{openstaxvectors}, obtemos
+\E{normas}{x^2+(y-a)^2=a^2+t^2.}
+Além disso, o ângulo entre os vetores $\overrightarrow{AB}$ e $\overrightarrow{AC}$ é $60^\circ$, cujo cosseno é $1/2$. Pela definição geométrica do produto escalar \cite{openstaxdot},
+\E{dotdef}{\overrightarrow{AB}\cdot\overrightarrow{AC}
+=\norm{\overrightarrow{AB}}\norm{\overrightarrow{AC}}\cos 60^\circ
+=\frac{a^2+t^2}{2}.}
+A igualdade entre essa expressão geométrica e a expressão cartesiana do produto escalar fornece a segunda equação do sistema. Pelas componentes de \rE{vetores}, a mesma expressão é $xt-a(y-a)$. Portanto,
+\E{dot}{xt-a(y-a)=\frac{a^2+t^2}{2}.}
+Isolando $y-a$ na \rE{dot}, operação válida porque $a>0$, segue
+\E{isolar}{y-a=\frac{xt}{a}-\frac{a^2+t^2}{2a}.}
+
+\subt{Eliminação de $y$}
+A expressão obtida para $y-a$ permite eliminar a incógnita $y$ sem alterar as soluções do sistema. Substituímos \rE{isolar} em \rE{normas}:
+\E{sub}{x^2+\left(\frac{xt}{a}-\frac{a^2+t^2}{2a}\right)^2=a^2+t^2.}
+Para eliminar os denominadores, multiplicamos ambos os membros por $4a^2$. A expansão do quadrado usa $(u-v)^2=u^2-2uv+v^2$: o termo misto tem sinal negativo. Obtemos:
+\begin{equation}\label{eq:expand}
+\begin{aligned}
+4a^2x^2+4x^2t^2-4xt(a^2+t^2)&+(a^2+t^2)^2\\
+&=4a^2(a^2+t^2).
+\end{aligned}
+\end{equation}
+Para passar da Eq.~\eqref{eq:expand} à forma fatorada, somamos os dois primeiros termos, $4a^2x^2+4x^2t^2=4x^2(a^2+t^2)$. Todos os termos restantes também contêm o fator $a^2+t^2$. Passando tudo para o primeiro membro e colocando-o em evidência, resulta
+\E{factor}{(a^2+t^2)\bigl[4x^2-4xt+(a^2+t^2)-4a^2\bigr]=0.}
+Como $a>0$ e $t$ é real, $a^2+t^2>0$ para qualquer posição de $B$. Dividimos por esse fator e completamos o quadrado:
+\E{square}{4x^2-4xt+t^2=3a^2\quad\Longleftrightarrow\quad (2x-t)^2=3a^2.}
+Como $a>0$, a raiz quadrada de $3a^2$ é $\sqrt3 a$. Considerando os dois sinais e isolando $x$, obtemos:
+\E{xsol}{x=\frac{t}{2}\pm\frac{\sqrt3}{2}a.}
+As duas abscissas possíveis correspondem às duas orientações do triângulo construído sobre $AB$. Falta determinar a ordenada.
+
+
+
+\tema{3}{O lugar geométrico}
+Escolheremos uma orientação, determinaremos a ordenada de $C$ e construiremos sua equação vetorial. Em seguida, mostraremos que a trajetória é uma reta inteira.
+
+\subt{Escolha da solução e determinação da ordenada}
+Selecionamos o sinal positivo da \rE{xsol}, correspondente à orientação ilustrada na Figura~\ref{fig:config}. O sinal escolhido distingue a orientação, não o sinal de $t$. Usaremos $C(t)$ para a posição do vértice na orientação em estudo; a outra será examinada na seção seguinte.
+
+Substituímos $x=t/2+\sqrt3 a/2$ na \rE{isolar} e somamos $a$ aos dois membros. Ao distribuir $t/a$, os termos quadráticos em $t$ se cancelam. Obtemos, em uma única igualdade, a ordenada:
+\E{ysol}{y=a+\frac{t}{a}\left(\frac{t}{2}+\frac{\sqrt3}{2}a\right)
+-\frac{a^2+t^2}{2a}=\frac a2+\frac{\sqrt3}{2}t.}
+
+\subt{O raio vetor e a equação da trajetória}
+Denotamos por $\mathbf R(t)$ o raio vetor que parte da origem fixa $O$ e termina no ponto $C(t)$. Reunindo as coordenadas obtidas nas Eqs.~\eqref{eq:xsol} e \eqref{eq:ysol}, para o sinal positivo, escrevemos
+\E{radiusplus}{\mathbf R(t)=\overrightarrow{OC}(t)=
+\left(\frac{t}{2}+\frac{\sqrt3}{2}a,\,
+\frac{a}{2}+\frac{\sqrt3}{2}t\right).}
+Pela regra de adição de vetores, podemos separar as parcelas proporcionais à altura fixa $a$ daquelas proporcionais ao parâmetro $t$. Colocando $a$ em evidência na primeira parcela e $t$ na segunda, identificamos o vetor posição inicial $\mathbf p_0=\frac{a}{2}(\sqrt3,1)$ e o vetor diretor $\mathbf v=\left(\frac12,\frac{\sqrt3}{2}\right)$. Ambos são constantes, pois $a$ não varia. A equação do raio vetor assume, portanto, a forma
+\E{plus}{\mathbf R(t)=\frac{a}{2}(\sqrt3,1)+t\left(\frac12,\frac{\sqrt3}{2}\right)
+=\mathbf p_0+t\mathbf v.}
+Esta é a equação vetorial da reta buscada \cite{openstaxline}. Para explicitar a direção do movimento, tomemos duas posições quaisquer, determinadas pelos parâmetros $t_1$ e $t_2$. Subtraindo seus raios vetores, o termo constante $\mathbf p_0$ desaparece:
+\E{displacement}{\mathbf R(t_2)-\mathbf R(t_1)=(t_2-t_1)\mathbf v.}
+Logo, para $t_1\ne t_2$, o deslocamento de $C$ é paralelo a $\mathbf v$, cuja norma é $\sqrt{1/4+3/4}=1$. Se $t_1=t_2$, o deslocamento é nulo. A direção dos deslocamentos não nulos permanece fixa.
+
+Como $t$ percorre todos os números reais, $t\mathbf v$ descreve todos os múltiplos de um único vetor diretor. A soma com $\mathbf p_0$ transporta essa direção fixa para o ponto $C(0)$, produzindo uma reta inteira, e não apenas um segmento ou uma semirreta. A decomposição está representada na Figura~\ref{fig:radius}.
+
+\subt{Equação cartesiana e completude}
+Para obter uma relação direta entre $x$ e $y$, isolamos $t$ na coordenada horizontal: $t=2x-\sqrt3 a$. Substituindo na \rE{ysol}, temos $y=a/2+\sqrt3(2x-\sqrt3 a)/2$. Distribuímos o fator $\sqrt3/2$ e somamos os termos constantes. Assim, a equação cartesiana da reta $s$ é
+\E{cartplus}{s:\quad y=\sqrt3 x-a.}
+Como $x(t)=t/2+\sqrt3 a/2$ é uma função afim com coeficiente não nulo, cada $x\in\R$ corresponde a um único $t$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.14,>=Stealth,every node/.style={font=\small}]
+\coordinate (O) at (0,0);
+\coordinate (A) at (0,2);
+\coordinate (B) at (2,0);
+\coordinate (P) at ({sqrt(3)},1);
+\coordinate (C) at ({sqrt(3)+1},{1+sqrt(3)});
+\draw[->,black!70] (-.65,0)--(4.65,0) node[right] {$x$};
+\draw[->,black!70] (0,-.45)--(0,3.8) node[above] {$y$};
+\draw[azul!38,line width=.7pt,fill=azul!4] (A)--(B)--(C)--cycle;
+\draw[cobre,dashed,thick] ({1.65/sqrt(3)},-.35)--({5.7/sqrt(3)},3.7) node[above right] {$s$};
+\draw[azul,line width=1.25pt,->] (O)--(P)
+ node[pos=.48,below right] {$\mathbf{p}_0$};
+\draw[black,line width=1.25pt,->] (O)--(C)
+ ;
+\node at (.95,1.66) {$\overrightarrow{OC}(t)$};
+\draw[cobre,line width=1.35pt,->] (P)--(C)
+ ;
+\node[cobre] at (2.80,1.78) {$t\mathbf v$};
+% A seta livre tem exatamente as componentes (1/2,sqrt(3)/2).
+\draw[cobre,line width=1.15pt,->] (3.65,.65)--++(.5,{sqrt(3)/2}) 
+ node[midway,right] {$\mathbf v$};
+\foreach \q in {A,B} \fill[azul!70] (\q) circle(1.5pt);
+\fill[black] (O) circle(1.4pt) node[below left] {$O$};
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[above] at (4.25,0) {$r$};
+\fill[cobre] (P) circle(1.7pt);
+\draw[cobre!65,thin] (P)--(2.3,.94);
+\node[cobre,anchor=west,inner sep=1pt] at (2.32,.94) {$C(0)$};
+\fill[cobre] (C) circle(1.7pt) node[above left] {$C(t)$};
+\end{tikzpicture}
+\caption{Decomposição do raio vetor, para $a=t=2$. A seta isolada representa $\mathbf v$ na mesma escala.}
+\label{fig:radius}
+\end{figure}
+Na Figura~\ref{fig:radius}, $\mathbf p_0$ liga $O$ a $C(0)$ e $t\mathbf v$ liga $C(0)$ a $C(t)$. Esse deslocamento é nulo em $t=0$ e aponta no sentido de $\mathbf v$ para $t>0$ ou no sentido oposto para $t<0$.
+
+Como todas as transformações foram equivalentes, cada $C(t)$ satisfaz as Eqs.~\eqref{eq:normas} e \eqref{eq:dot}. Para verificar o terceiro lado, pela relação de Chasles, tomamos o quadrado da norma de $\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}$:
+\E{bc}{\norm{\overrightarrow{BC}}^2=\norm{\overrightarrow{AC}-\overrightarrow{AB}}^2.}
+Expandimos o quadrado da norma pelo produto escalar, isto é, somamos os quadrados das normas dos dois vetores e subtraímos duas vezes seu produto escalar. Das Eqs.~\eqref{eq:normas} e \eqref{eq:dotdef}, resulta
+\E{bcvalue}{\norm{\overrightarrow{BC}}^2=2(a^2+t^2)-2\frac{a^2+t^2}{2}=a^2+t^2.}
+As três distâncias são iguais; logo, mantida a orientação escolhida, o lugar geométrico é a reta $s$.
+
+\tema{4}{Interpretação geométrica}
+Examinaremos a inclinação da trajetória, três posições sucessivas, a outra orientação do triângulo e a variação do comprimento dos lados.
+
+A reta $s$ tem coeficiente angular $\sqrt3$; logo, forma um ângulo de $\arctan\sqrt3=60^\circ$ com $r$. Fazendo $x=0$ na \rE{cartplus}, encontramos $(0,-a)$, o reflexo de $A$ em relação a $r$.
+
+\begingroup\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+\centering
+\trajtriptych{1}{s}
+\caption{Orientação positiva ($a=2$): três posições de $B$ e $C$ nas retas $r$ e $s$. Escalas iguais nos dois eixos.}
+\label{fig:traj}
+\end{figure}
+\endgroup
+Na Figura~\ref{fig:traj}, $B$ passa de $t=0$ para $1$ e $2$. Os pontos claros indicam posições anteriores. A cada aumento unitário de $t$, $C$ avança $1/2$ na horizontal e $\sqrt3/2$ na vertical, conforme a \rE{plus}.
+
+\subt{A outra orientação do triângulo}
+Consideramos agora o sinal negativo da \rE{xsol}. A notação $C(t)$ e $\mathbf R(t)$ será empregada, nesta subseção, para o vértice e o raio vetor dessa segunda orientação. Substituindo $x=t/2-\sqrt3 a/2$ na \rE{isolar} e somando $a$ aos dois membros, os termos quadráticos em $t$ novamente se cancelam:
+\E{yminus}{y=a+\frac{t}{a}\left(\frac{t}{2}-\frac{\sqrt3}{2}a\right)
+-\frac{a^2+t^2}{2a}=\frac a2-\frac{\sqrt3}{2}t.}
+Reunindo a abscissa e a ordenada, construímos o raio vetor correspondente:
+\E{minus}{\mathbf R(t)=\overrightarrow{OC}(t)=
+\left(\frac{t}{2}-\frac{\sqrt3}{2}a,\,
+\frac a2-\frac{\sqrt3}{2}t\right).}
+Como no ramo positivo, separamos as componentes proporcionais a $a$ das componentes proporcionais a $t$. Identificamos os vetores constantes $\mathbf p'_0=\frac a2(-\sqrt3,1)$ e $\mathbf v'=\left(\frac12,-\frac{\sqrt3}{2}\right)$, que representam, respectivamente, a posição inicial e a direção de deslocamento. Assim, obtemos a equação vetorial da segunda trajetória:
+\E{vectminus}{\mathbf R(t)=\frac a2(-\sqrt3,1)+t\left(\frac12,-\frac{\sqrt3}{2}\right)
+=\mathbf p'_0+t\mathbf v'.}
+O vetor diretor $\mathbf v'$ tem norma unitária. Como $t\in\R$, a posição inicial $\mathbf p'_0$ somada a todos os múltiplos de $\mathbf v'$ descreve uma reta inteira, tal como na primeira orientação.
+
+Eliminamos $t$ isolando-o na abscissa, $t=2x+\sqrt3 a$, e substituindo essa expressão na \rE{yminus}. Distribuindo o fator $-\sqrt3/2$ e reunindo os termos constantes, encontramos a equação cartesiana da segunda reta:
+\E{cartminus}{s':\quad y=-\sqrt3 x-a.}
+
+As retas $s$ e $s'$ têm coeficientes angulares opostos e passam pelo mesmo ponto $(0,-a)$. São, portanto, simétricas em relação ao eixo vertical, mas isso não implica simetria dos pontos para o mesmo $t$.
+
+A reflexão $(x,y)\mapsto(-x,y)$ transforma a solução positiva em $(-t/2-\sqrt3 a/2,a/2+\sqrt3 t/2)$, que coincide com a \rE{minus} para o parâmetro $-t$. A simetria das retas associa, portanto, parâmetros opostos. Para o mesmo $t$, as duas posições de $C$ são reflexos em relação à reta $AB$: os dois segmentos que partem de $A$ e chegam aos respectivos vértices $C$ têm o mesmo comprimento e formam ângulos de $60^\circ$ com $AB$, em semiplanos opostos à reta $AB$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.01,>=Stealth,every node/.style={font=\small}]
+\coordinate (O) at (0,0);
+\coordinate (A) at (0,2);
+\coordinate (B) at (-2,0);
+\coordinate (P) at ({-sqrt(3)},1);
+\coordinate (C) at ({-1-sqrt(3)},{1+sqrt(3)});
+\coordinate (D) at ({1+sqrt(3)},{1+sqrt(3)});
+\draw[->,black!70] (-4.4,0)--(4.4,0) node[right] {$x$};
+\draw[->,black!70] (0,-2.4)--(0,3.85) node[above] {$y$};
+\draw[azul!35,line width=.65pt,fill=azul!4] (A)--(B)--(C)--cycle;
+\draw[cobre!38,dashed,thick] (0,-2)--({5.7/sqrt(3)},3.7) node[above right] {$s$};
+\draw[cobre,dashed,thick] (0,-2)--({-5.7/sqrt(3)},3.7) node[above left] {$s'$};
+\draw[black!35,densely dotted] (C)--(D);
+\fill[cobre!40] (D) circle(1.5pt);
+\draw[azul,line width=1.2pt,->] (O)--(P);
+\node[azul] at (-.82,.26) {$\mathbf p'_0$};
+\draw[black,line width=1.25pt,->] (O)--(C);
+\node at (-1.05,1.68) {$\overrightarrow{OC}(t)$};
+\draw[cobre,line width=1.35pt,->] (P)--(C);
+\node[cobre] at (-3.03,1.8) {$t\mathbf v'$};
+\draw[cobre,line width=1.15pt,->] (-3.65,1.23)--++(.5,{-sqrt(3)/2}) node[midway,left] {$\mathbf v'$};
+\fill[azul!70] (A) circle(1.5pt) node[right] {$A$};
+\fill[azul!70] (B) circle(1.5pt) node[below] {$B$};
+\fill[black] (O) circle(1.4pt) node[below right] {$O$};
+\node[above] at (4,0) {$r$};
+\fill[cobre] (P) circle(1.7pt);
+\draw[cobre!65,thin] (P)--(-2.35,.90);
+\node[cobre,anchor=east,inner sep=1pt] at (-2.37,.90) {$C(0)$};
+\fill[cobre] (C) circle(1.7pt) node[above right] {$C(t)$};
+\fill[black!60] (0,-2) circle(1.4pt) node[right] {$(0,-a)$};
+\end{tikzpicture}
+\caption{Raio vetor na segunda orientação, com $a=2$ e $t=-2$. A reta $s'$ é o reflexo de $s$ no eixo vertical. O ponto claro representa a primeira orientação para $t=2$. Escalas iguais nos dois eixos.}
+\label{fig:radiusminus}
+\end{figure}
+
+Na Figura~\ref{fig:radiusminus}, o raio vetor é a soma de $\mathbf p'_0$ e $t\mathbf v'$. Como $t=-2$ no desenho, o deslocamento aponta no sentido oposto ao vetor diretor $\mathbf v'$; a seta isolada representa esse vetor constante, na mesma escala. 
+
+\begingroup\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+\centering
+\trajtriptych{-1}{s'}
+\caption{Três posições da orientação negativa ($a=2$): $B$ desloca-se para a esquerda. Os quadros são os reflexos dos da Figura~\ref{fig:traj}.}
+\label{fig:trajminus}
+\end{figure}
+\endgroup
+Na Figura~\ref{fig:trajminus}, a cada decremento unitário de $t$, $C$ desloca-se $1/2$ para a esquerda e $\sqrt3/2$ para cima. As três posições percorrem a reta $s'$ no sentido oposto ao vetor diretor $\mathbf v'$. O espelhamento combina a troca de orientação com a inversão de $t$.
+
+As duas soluções foram obtidas pelas mesmas transformações equivalentes; a verificação do terceiro lado, nas Eqs.~\eqref{eq:bc} e \eqref{eq:bcvalue}, vale para ambas. Se admitirmos ambas as orientações, o lugar geométrico é a união de $s$ e $s'$.
+\subt{Comprimento dos lados}
+Em ambas as orientações, os três lados têm comprimento comum
+\E{length}{\ell(t)=\sqrt{a^2+t^2}.}
+Pelo teorema de Pitágoras, os catetos $a$ e $|t|$ determinam esse comprimento. Ele é mínimo em $t=0$, onde $\ell(0)=a$, e cresce com $|t|$. Preserva-se a forma equilátera, mas não a escala do triângulo. Como $\ell(-t)=\ell(t)$, posições opostas de $B$ geram triângulos congruentes.
+
+
+\subt{Exemplo numérico das duas orientações}
+Para $a=2$, a Tabela~\ref{tab:example} compara as posições de $B$ e de $C$ nas duas orientações para cinco valores de $t$, incluindo os exemplos das Figuras~\ref{fig:traj} e \ref{fig:trajminus}. Os sinais $(+)$ e $(-)$ dentro da coluna $C(t)$ indicam a escolha da raiz na \rE{xsol}, independentemente do sinal de $t$.
+
+\begin{table}[H]
+\centering
+\caption{Coordenadas exatas de $C(t)$ nas duas orientações e comprimento comum dos lados, para $a=2$.}
+\label{tab:example}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\duaspos}[2]{\begin{tabular}{@{}l@{}}\makebox[.39\textwidth][l]{$(+)\quad #1$}\\\makebox[.39\textwidth][l]{$(-)\quad #2$}\end{tabular}}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{.11\linewidth}>{\centering\arraybackslash}p{.20\linewidth}>{\centering\arraybackslash}p{.50\linewidth}>{\centering\arraybackslash}p{.12\linewidth}@{}}
+\toprule
+$t$ & $B$ & $C(t)$ & $\ell(t)$\\
+\midrule
+$-2$ & $(-2,0)$ & \duaspos{(\sqrt3-1,1-\sqrt3)}{(-\sqrt3-1,1+\sqrt3)} & $2\sqrt2$\\
+\midrule
+$-1$ & $(-1,0)$ & \duaspos{(\sqrt3-1/2,1-\sqrt3/2)}{(-\sqrt3-1/2,1+\sqrt3/2)} & $\sqrt5$\\
+\midrule
+$0$ & $(0,0)$ & \duaspos{(\sqrt3,1)}{(-\sqrt3,1)} & $2$\\
+\midrule
+$1$ & $(1,0)$ & \duaspos{(\sqrt3+1/2,1+\sqrt3/2)}{(-\sqrt3+1/2,1-\sqrt3/2)} & $\sqrt5$\\
+\midrule
+$2$ & $(2,0)$ & \duaspos{(\sqrt3+1,1+\sqrt3)}{(-\sqrt3+1,1-\sqrt3)} & $2\sqrt2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A tabela evidencia que um mesmo $t$ admite duas posições de $C$. Comparando a orientação positiva em $t=2$ com a negativa em $t=-2$, obtemos abscissas opostas, ordenadas iguais e o mesmo comprimento dos lados. 
+
+Como os vetores diretores independem de $a$, alterar a altura de $A$ desloca cada reta paralelamente a si mesma. Fixadas a altura e a orientação, cada valor de $t$ determina uma posição de $C$ sobre sua trajetória.
+
+\needspace{6\baselineskip}\begin{thebibliography}{9}\raggedright
+\bibitem{openstaxvectors} G. Strang e E. Herman. \textit{Calculus, Volume 3}. OpenStax, 2016, cap. 2, conceitos e equações fundamentais. \url{https://openstax.org/books/calculus-volume-3/pages/2-key-concepts}.
+\bibitem{openstaxdot} G. Strang e E. Herman. \textit{Calculus, Volume 3}. OpenStax, 2016, seção 2.3, produto escalar. \url{https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product}.
+\bibitem{openstaxline} G. Strang e E. Herman. \textit{Calculus, Volume 3}. OpenStax, 2016, seção 2.5, equação vetorial e paramétrica de uma reta. \url{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space}.
+\bibitem{episode} O. L. Santos-Pereira. \textit{Triângulo equilátero: qual é o lugar geométrico de C?} Think Math, episódio 03, 31 dez. 2026. \url{https://www.youtube.com/watch?v=A5f-bZd4HKk}.
+\end{thebibliography}
+
+\textit{Nota editorial.} Material baseado no manuscrito, na transcrição automática do episódio \cite{episode} e na discussão preparatória. Redação, revisão algébrica e figuras em TikZ, com coordenadas exatas e escalas iguais, auxiliadas por IA.
+
+\clearpage
+\tema{Apêndice A}{Exercícios propostos}
+Os exercícios a seguir exploram a equação vetorial da trajetória, o domínio de seu parâmetro e as propriedades geométricas do movimento. Adote $A=(0,a)$, $a>0$, e $B=(t,0)$, salvo indicação contrária. Use a orientação positiva nos itens em que não houver especificação.
+
+\begin{enumerate}
+\setlength{\itemsep}{8pt}
+\item \textbf{Posição inicial.} Determine as coordenadas de $C$ quando $B$ coincide com a origem. Represente essa configuração e a configuração correspondente à outra orientação. Qual é a relação de simetria entre os dois pontos?
+
+\textit{Dica:} substitua $t=0$ nas coordenadas das duas soluções e compare suas abscissas e ordenadas.
+
+\item \textbf{Restrição do domínio.} Suponha que $B$ percorra apenas o segmento entre $(-a,0)$ e $(2a,0)$. Determine as extremidades do lugar geométrico de $C$ e seu comprimento.
+
+\textit{Dica:} avalie $C(t)$ nos extremos do intervalo $[-a,2a]$ e use a norma da diferença entre os dois raios vetores.
+
+\item \textbf{Deslocamentos dos vértices.} Considere duas posições do triângulo, correspondentes a parâmetros distintos $t_1$ e $t_2$. Demonstre que o módulo do deslocamento de $C$ é igual ao módulo do deslocamento de $B$. Os vetores deslocamento são iguais?
+
+\textit{Dica:} subtraia as equações vetoriais de posição. O termo constante $\mathbf p_0$ se cancela; calcule a norma de $\mathbf v$.
+
+\item \textbf{Interseção das trajetórias.} Admitindo as duas orientações do triângulo, determine o ponto de interseção entre as duas retas percorridas por $C$. Encontre o valor do parâmetro que produz esse ponto em cada orientação.
+
+\textit{Dica:} iguale as duas equações cartesianas, obtenha as coordenadas da interseção e, depois, use as expressões de $x(t)$ de cada orientação.
+
+\item \textbf{Distância e inclinação.} Mostre que a distância de $A$ à reta percorrida por $C$ é $a$. Determine também o ângulo que o vetor diretor forma com o sentido positivo do eixo horizontal.
+
+\textit{Dica:} escreva $s$ na forma $\sqrt3x-y-a=0$ e use a fórmula da distância de um ponto a uma reta. Para o ângulo, calcule o produto escalar de $\mathbf v$ com $(1,0)$.
+
+\item \textbf{Família de retas.} Considere duas alturas positivas e distintas $a_1$ e $a_2$ para o ponto fixo $A$, mantendo o mesmo sistema de referência. Obtenha as equações cartesianas das trajetórias positivas e determine a distância entre essas duas retas.
+
+\textit{Dica:} compare os coeficientes angulares e use a distância de um ponto de uma das retas à outra.
+
+\item \textbf{Variação de escala.} Determine para quais posições de $B$ o lado do triângulo é igual a $2a$. Qual é o menor lado possível e onde ele ocorre?
+
+\textit{Dica:} utilize a expressão $\ell(t)=\sqrt{a^2+t^2}$ e lembre-se de que $t$ admite valores positivos e negativos.
+\end{enumerate}
+
+As questões distinguem a trajetória geométrica do ponto, a posição parametrizada sobre essa trajetória e as propriedades do triângulo em cada posição.
+
+\end{document}
