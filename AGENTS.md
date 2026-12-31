@@ -20,7 +20,7 @@ Leia [o fluxo editorial](docs/fluxo_editorial.md), o [README principal](README.m
 
 ## Arquivos e manutenção
 
-- Mantenha uma pasta ep_NN/ por episódio e ideias ainda não definidas em backlog/.
+- Mantenha uma pasta EPNN/ por episódio, com letras maiúsculas e sem underscore (EP01/, EP02/ etc.) e ideias ainda não definidas em backlog/.
 - Mantenha no README principal a descrição da playlist e uma lista de episódios com descrição breve, vídeo e PDF. Coloque a descrição extensa de cada vídeo na pasta correspondente.
 - Preserve nomes e links já publicados. Use nomes estáveis, com revisões no Git, sem duplicar PDFs ou fontes por número de versão.
 - Acrescente bibliografia e figuras externas apenas quando necessárias. Não versione arquivos temporários de compilação.

@@ -1,10 +1,14 @@
-# Think Math · EP 03 · Triângulo equilátero: qual é o lugar geométrico de C?
+# Think Math · EP 02 · Triângulo equilátero: qual é o lugar geométrico de C?
 
 [**Ler a aula em PDF**](lugar_geometrico.pdf) · [Fonte LaTeX](lugar_geometrico.tex) · [Assistir no YouTube](https://www.youtube.com/watch?v=A5f-bZd4HKk) · [Título, descrição e capítulos](youtube.txt)
 
-![Onde está o ponto C? Três posições de um triângulo equilátero, com A fixo e B percorrendo uma reta.](ThinkMath_EP03_YouTube.png)
-
 Fixamos um vértice de um triângulo equilátero e deixamos outro percorrer uma reta. A partir de coordenadas cartesianas, igualdade dos lados e produto escalar, determinamos o lugar geométrico do terceiro vértice. Examinamos as duas orientações e a simetria entre as trajetórias.
+
+## Animação interativa
+
+[**HTML interativo**](lugar_geometrico.html) · [**Vídeo MP4**](lugar_geometrico.mp4)
+
+Baixe o HTML e abra-o em um navegador. O arquivo original é autocontido e inclui controle de velocidade, pausa, reinício, slider de t, tela cheia e modo de apresentação. A altura h no HTML equivale à altura a utilizada na nota de aula. O vídeo mostra a solução positiva, de t = −4 a t = 4, em 1920 × 1080 pixels, 24 fps, 12 segundos e sem áudio.
 
 ## Do vídeo para o caderno
 
@@ -17,7 +21,23 @@ Os capítulos em [youtube.txt](youtube.txt) foram confrontados com os tempos da 
 - [Nota de aula (PDF)](lugar_geometrico.pdf) e [fonte LaTeX](lugar_geometrico.tex).
 - [Manuscrito original (OneNote)](one-note.pdf).
 - [Título, descrição e capítulos](youtube.txt) e [tags](tags.txt).
-- [Thumbnail para YouTube](ThinkMath_EP03_YouTube.png), [capa para TikTok](ThinkMath_EP03_TikTok.png) e [código Python para gerar as capas](gerar_capas.py).
+- [Módulo Python](lugar_geometrico.py): cálculos, verificações simbólicas, HTML e MP4.
+- [Gerador de capas](gerar_capas.py), independente do módulo matemático.
+
+## Reprodução computacional
+
+O módulo `lugar_geometrico.py` reúne a função de coordenadas para as duas orientações, 45 verificações simbólicas, a geração do HTML original e o renderizador do MP4:
+
+```bash
+python -m pip install sympy pillow
+python lugar_geometrico.py verificar
+python lugar_geometrico.py html
+python lugar_geometrico.py mp4
+# Ou execute as três etapas:
+python lugar_geometrico.py todos
+```
+
+O FFmpeg (com libx264) deve estar instalado para gerar o vídeo; o Pillow utiliza a fonte DejaVu Sans/Serif. O gerador `gerar_capas.py` permanece separado. 
 
 As figuras da nota são produzidas em TikZ no próprio arquivo LaTeX. Compile duas vezes com pdfLaTeX para resolver as referências cruzadas.
 

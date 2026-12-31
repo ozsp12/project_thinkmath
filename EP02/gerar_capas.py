@@ -1,6 +1,6 @@
-"""Gera capas PNG 16:9 e 3:4 do Think Math #03 com geometria exata.
-Dependência: Pillow. Executar: python Think_Math_EP03_Capas.py
-Opcional: --episode 3 --output .
+"""Gera capas PNG 16:9 e 3:4 do Think Math #02 com geometria exata.
+Dependência: Pillow. Executar: python gerar_capas.py
+Opcional: --episode 2 --output .
 """
 import argparse
 from math import sqrt, hypot
@@ -101,7 +101,7 @@ def render(episode,out):
     horizontal.text((90,465),"o ponto C?",130,True)
     horizontal.text((98,852),"Osvaldo L. Santos-Pereira",38,False)
     horizontal.figure(origin=(1035,815),scale=251,rng=(-.74,3.16),label_size=69,stroke=10,point_radius=13)
-    p=out/f"Think_Math_EP{episode:02d}_YouTube_1920x1080.png"
+    p=out/f"ThinkMath_EP{episode:02d}_YouTube.png"
     horizontal.save(p)
     assert p.stat().st_size<2_000_000
     vertical=Artwork(1080,1440)
@@ -110,13 +110,13 @@ def render(episode,out):
     vertical.figure(origin=(260,1065),scale=191,rng=(-.66,3.35),label_size=55,stroke=8,point_radius=11)
     vertical.text((540,1178),f"Think Math #{episode:02d}",53,True,BLUE,"mt")
     vertical.text((540,1265),"Osvaldo L. Santos-Pereira",34,False,INK,"mt")
-    q=out/f"Think_Math_EP{episode:02d}_TikTok_1080x1440.png"
+    q=out/f"ThinkMath_EP{episode:02d}_TikTok.png"
     vertical.save(q,safe=120)
     print(p,q,sep="\n")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--episode",type=int,default=3)
+    parser.add_argument("--episode",type=int,default=2)
     parser.add_argument("--output",type=Path,default=Path(__file__).resolve().parent)
     a=parser.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)

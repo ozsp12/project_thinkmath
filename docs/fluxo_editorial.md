@@ -63,21 +63,25 @@ Conferir a correspondência entre texto, título, thumbnail e conteúdo matemát
 
 ## Organização do repositório
 
-Manter a estrutura existente, com uma pasta por episódio: ep_01/, ep_02/ e assim por diante. Ideias sem episódio definido permanecem em backlog/. Uma ideia do backlog pode originar mais de uma aula; ela só recebe número quando houver definição do episódio.
+Manter a estrutura existente, com uma pasta por episódio: EP01/, EP02/ e assim por diante. Ideias sem episódio definido permanecem em backlog/. Uma ideia do backlog pode originar mais de uma aula; ela só recebe número quando houver definição do episódio.
 
 | Arquivo ou pasta | Função |
 | --- | --- |
 | README.md | Apresentação da playlist, episódios em lista com descrição breve e links, ideias futuras e perfil do autor. |
 | AGENTS.md | Orientações para assistentes que trabalham no repositório. |
 | docs/fluxo_editorial.md | Procedimento de produção e critérios editoriais. |
-| ep_NN/README.md | Apresentação da aula e links para vídeo, PDF, fontes e materiais complementares. |
-| ep_NN/nome_do_tema.pdf | Aula pronta para leitura. |
-| ep_NN/nome_do_tema.tex | Fonte principal da aula. |
-| ep_NN/referencias.bib | Bibliografia, quando necessária. |
-| ep_NN/figuras/ | Figuras externas necessárias à compilação, quando houver. |
-| ep_NN/youtube.txt | Título final, descrição e capítulos. |
-| ep_NN/tags.txt | Tags separadas por vírgulas. |
-| ep_NN/thumbnail.png ou .jpg | Thumbnail final do episódio. |
+| EPNN/README.md | Apresentação da aula e links para vídeo, PDF, fontes e materiais complementares. |
+| EPNN/nome_do_tema.pdf | Aula pronta para leitura. |
+| EPNN/nome_do_tema.tex | Fonte principal da aula. |
+| EPNN/referencias.bib | Bibliografia, quando necessária. |
+| EPNN/nome_do_tema.html | Demonstração interativa, quando houver. |
+| EPNN/nome_do_tema.mp4 | Animação em vídeo, quando houver. |
+| EPNN/nome_do_tema.py | Módulo único de cálculos, verificações e geração do HTML e MP4, quando aplicável. |
+| EPNN/gerar_capas.py | Gerador de capas, quando necessário. |
+| EPNN/figuras/ | Figuras externas necessárias à compilação, quando houver. |
+| EPNN/youtube.txt | Título final, descrição e capítulos. |
+| EPNN/tags.txt | Tags separadas por vírgulas. |
+| EPNN/thumbnail.png ou .jpg | Thumbnail final do episódio. |
 | backlog/ | Ideias e materiais preparatórios. |
 
 Os nomes já publicados, como soma_10.pdf e ThinkMath_EP01_YouTube.jpg, permanecem válidos. Usar nomes estáveis e evitar cópias final, final2, v2 ou semelhantes; o Git registra as revisões. Criar arquivos e pastas apenas quando houver conteúdo correspondente.

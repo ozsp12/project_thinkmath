@@ -9,7 +9,7 @@ A certa altura, troco a pergunta. Entre todos os pares que somam 10, qual tem o 
 Deixei alguns desafios no vídeo. Na nota de aula, desenvolvi as provas e retomei duas distinções importantes. No exemplo de estoque, a restrição é linear e o produto é quadrático. Na discussão sobre spin, distinguimos os estados quânticos, mantendo os elétrons indistinguíveis.
 
 Nota de aula em PDF
-https://github.com/ozsp12/project_thinkmath/blob/main/ep_01/soma_10.pdf
+https://github.com/ozsp12/project_thinkmath/blob/main/EP01/soma_10.pdf
 
 Capítulos
 

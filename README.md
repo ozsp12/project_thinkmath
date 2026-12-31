@@ -19,10 +19,10 @@ O [fluxo editorial](docs/fluxo_editorial.md) registra as etapas e os materiais d
 ## Episódios
 
 - **EP 01 · Equações diofantinas, combinatória e geometria** — Com dez bolinhas e um separador, contamos os pares de inteiros positivos que somam 10 e investigamos qual deles tem o maior produto.  
-  [Assistir no YouTube](https://www.youtube.com/watch?v=CDfcbb9azDc) · [Nota de aula em PDF](ep_01/soma_10.pdf) · [LaTeX](ep_01/soma_10.tex) · [Material do episódio](ep_01/)
+  [Assistir no YouTube](https://www.youtube.com/watch?v=CDfcbb9azDc) · [Nota de aula em PDF](EP01/soma_10.pdf) · [LaTeX](EP01/soma_10.tex) · [Material do episódio](EP01/)
 
-- **EP 03 · Triângulo equilátero: qual é o lugar geométrico de C?** — Investigamos a trajetória do terceiro vértice usando coordenadas, igualdade dos lados e produto escalar.  
-  [Assistir no YouTube](https://www.youtube.com/watch?v=A5f-bZd4HKk) · [Nota de aula em PDF](ep_03/lugar_geometrico.pdf) · [LaTeX](ep_03/lugar_geometrico.tex) · [Material do episódio](ep_03/)
+- **EP 02 · Triângulo equilátero: qual é o lugar geométrico de C?** — Investigamos a trajetória do terceiro vértice usando coordenadas, igualdade dos lados e produto escalar.  
+  [Assistir no YouTube](https://www.youtube.com/watch?v=A5f-bZd4HKk) · [Nota de aula em PDF](EP02/lugar_geometrico.pdf) · [LaTeX](EP02/lugar_geometrico.tex) · [Material do episódio](EP02/) · [Animação interativa (HTML)](EP02/lugar_geometrico.html) · [MP4](EP02/lugar_geometrico.mp4)
 
 ## Ideias para próximos episódios
 
