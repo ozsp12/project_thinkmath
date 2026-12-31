@@ -21,6 +21,6 @@ Os capítulos em [youtube.txt](youtube.txt) foram confrontados com os tempos da 
 
 As figuras da nota são produzidas em TikZ no próprio arquivo LaTeX. Compile duas vezes com pdfLaTeX para resolver as referências cruzadas.
 
-As três referências bibliográficas do OpenStax foram conferidas. Alguns serviços de perfis externos restringiram o acesso automatizado; os endereços foram preservados quando coincidem com os publicados pelo autor. O endereço de e-mail foi conferido como contato publicado, sem envio de mensagem. O URL do vídeo corresponde ao registrado na transcrição.
+Em 31/12/2026, foram conferidos os três links bibliográficos do OpenStax, o vídeo publicado (20 min 48 s), o repositório e os perfis do autor: ORCID, Lattes (redirecionamento oficial), Google Scholar, ResearchGate, GitHub, LinkedIn, página acadêmica, canais do YouTube, Substack, Medium e X. O endereço de e-mail consta como verificado no ORCID; não foi enviada mensagem de teste. O SSRN respondeu com uma verificação de segurança da Cloudflare, que impediu a confirmação direta do perfil. O URL foi mantido por coincidir com o identificador já publicado pelo autor.
 
 [Índice Think Math](../README.md) · [Canal educacional](https://www.youtube.com/@ozlsp12)

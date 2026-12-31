@@ -1,4 +1,4 @@
-Triângulo equilátero: qual é o lugar geométrico de C? | Think Math #03
+Triângulo equilátero: qual é o lugar geométrico de C? | Think Math EP 03
 
 Considere um triângulo equilátero ABC em que o vértice A permanece fixo e o vértice B percorre uma reta r. Qual é o lugar geométrico do vértice C?
 
