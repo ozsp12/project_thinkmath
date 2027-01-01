@@ -27,7 +27,8 @@ Consulte também [a skill de produção](SKILL.md).
 
 - Mantenha uma pasta EPNN/ por episódio, com letras maiúsculas e sem underscore (EP01/, EP02/ etc.) e ideias ainda não definidas em backlog/.
 - Reserve backlog/ ao planejamento e directives/ às instruções de produção. O índice público deve apresentar somente materiais disponíveis.
-- Mantenha no README principal a descrição da playlist e uma lista de episódios com descrição breve, vídeo e PDF. Coloque a descrição extensa de cada vídeo na pasta correspondente.
+- Mantenha o README principal sintético: apresentação curta e tabela com uma linha por episódio, tema com link para a pasta, PDF e vídeo. Coloque descrições e instruções detalhadas na pasta correspondente.
+- Use a seção Sobre o autor no template dos demais repositórios: nome, contatos e perfis com ícones e quebras de linha, diretamente visíveis, sem details ou bloco recolhível.
 - Preserve nomes e links já publicados. Use nomes estáveis, com revisões no Git, sem duplicar PDFs ou fontes por número de versão.
 - Acrescente bibliografia e figuras externas apenas quando necessárias. Não versione arquivos temporários de compilação.
 - Antes de publicar uma alteração, leia a versão atual dos arquivos e preserve trabalhos existentes. Use atualização normal de branch, sem sobrescrever mudanças concorrentes.
