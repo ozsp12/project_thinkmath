@@ -19,7 +19,7 @@ Consulte também [a skill de produção](SKILL.md).
 - Preserve tentativas relevantes e explique os erros. Identifique correções do vídeo e ampliações produzidas depois da gravação.
 - Não presuma o conteúdo de conversas inacessíveis, fórmulas ausentes da transcrição, links, referências bibliográficas ou timestamps.
 - Quando faltarem tempos verificáveis, prepare a estrutura dos capítulos e registre a temporização como pendente.
-- Use o episódio 01 como referência visual para as notas. Preserve os dados confirmados do autor e o padrão de sua apresentação.
+- Siga o [template LaTeX](templates/latex.md), baseado no episódio 01, e o [modelo Sobre o autor](templates/sobre_o_autor.md). Preserve os dados confirmados e o padrão de apresentação.
 - Prepare título, thumbnails em 16:9 para YouTube e 3:4 para TikTok, descrição com capítulos e tags separadas por vírgulas. As tags devem ter até 500 caracteres, incluindo espaços e separadores.
 - Registre nos arquivos do episódio as decisões necessárias para retomar o trabalho em outra conversa.
 

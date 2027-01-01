@@ -37,6 +37,8 @@ A transcrição pode conter erros de reconhecimento de símbolos ou omitir expre
 
 ## Aula em PDF
 
+Seguir o [template LaTeX](templates/latex.md), com configuração extraída do episódio 01 e instruções de adaptação e revisão.
+
 Escrever em português, em LaTeX com classe article, usando o episódio 01 como referência visual inicial: capa ilustrada, página sobre o autor e desenvolvimento da aula. Manter autoria, afiliação e contatos conforme os dados já confirmados no repositório.
 
 Organizar o texto conforme a lógica pedagógica do assunto, preservando a relação com a exploração gravada. Incluir o problema inicial, os passos do raciocínio, as demonstrações, as correções necessárias e questões que permitam continuar investigando. A extensão deve acompanhar a necessidade do tema.
@@ -63,7 +65,7 @@ Conferir a correspondência entre texto, título, thumbnail e conteúdo matemát
 
 ## Organização do repositório
 
-O README principal é uma apresentação acadêmica do acervo para leitores.
+O README principal é uma apresentação acadêmica sintética do acervo: introdução curta e tabela com uma linha por episódio (Episódio, Tema e materiais, PDF e Vídeo). Não criar subseções individuais na root. Reproduzir o [modelo Sobre o autor](templates/sobre_o_autor.md) diretamente visível, sem bloco recolhível.
 Não incluir pautas futuras, listas de pendências ou relatórios de operação.
 Reservar backlog/ a ideias em desenvolvimento e directives/ à produção.
 Nos episódios, priorizar o PDF, o vídeo e os recursos de estudo; explicar

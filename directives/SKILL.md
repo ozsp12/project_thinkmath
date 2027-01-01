@@ -9,6 +9,25 @@ Ler [AGENTS.md](AGENTS.md), [fluxo_editorial.md](fluxo_editorial.md) e os materi
 atuais do episódio. Tratar instruções recentes do autor como prioritárias.
 Trabalhar em português e manter nomes, links e arquivos já publicados.
 
+## Padrões permanentes de apresentação
+
+Manter o README da root sintético: apresentação curta e tabela com exatamente
+uma linha por episódio. Usar as colunas Episódio, Tema e materiais, PDF e Vídeo;
+vincular o tema à pasta. Reservar descrições, pré-requisitos e instruções de uso
+ao README interno do episódio. Não criar subseções nem parágrafos por episódio
+na root e não incluir planejamento ou backlog no índice público.
+
+Reproduzir a seção [Sobre o autor](templates/sobre_o_autor.md) no mesmo template
+dos demais repositórios: nome, contatos, ícones, links e quebras de linha
+diretamente visíveis, sem details ou bloco recolhível. Não substituir o bloco
+por uma biografia resumida. Atualizar o modelo somente quando o autor solicitar
+mudanças nos dados ou no padrão.
+
+Antes de produzir uma nota, ler o [template LaTeX](templates/latex.md) e consultar
+o fonte e o PDF de referência ali indicados. Preservar o padrão de página,
+capa, identificação, tipografia, cabeçalhos e rodapés, adaptando o conteúdo
+e as figuras ao tema.
+
 ## Dinâmica
 
 1. Identificar o estágio do episódio e discutir a pergunta inicial. Propor uma
