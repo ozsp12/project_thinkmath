@@ -1,46 +1,60 @@
-# Think Math · EP 02 · Triângulo equilátero: qual é o lugar geométrico de C?
+# EP 02 · O lugar geométrico de um vértice de triângulo equilátero
 
-[**Ler a aula em PDF**](lugar_geometrico.pdf) · [Fonte LaTeX](lugar_geometrico.tex) · [Assistir no YouTube](https://www.youtube.com/watch?v=A5f-bZd4HKk) · [Título, descrição e capítulos](youtube.txt)
+[**Ler a aula em PDF**](lugar_geometrico.pdf) ·
+[Assistir ao vídeo](https://www.youtube.com/watch?v=A5f-bZd4HKk)
 
-Fixamos um vértice de um triângulo equilátero e deixamos outro percorrer uma reta. A partir de coordenadas cartesianas, igualdade dos lados e produto escalar, determinamos o lugar geométrico do terceiro vértice. Examinamos as duas orientações e a simetria entre as trajetórias.
+Fixamos um vértice de um triângulo equilátero e deixamos outro percorrer uma
+reta. A partir de coordenadas cartesianas, igualdade dos lados e produto escalar,
+determinamos o lugar geométrico do terceiro vértice. Examinamos as duas
+orientações e a simetria entre as trajetórias.
 
-## Animação interativa
+A leitura pressupõe álgebra elementar e coordenadas no plano. A nota desenvolve
+a derivação algébrica, as equações vetoriais e cartesianas e a verificação das
+condições de equilateridade. Também esclarece a variação dos comprimentos e a
+reflexão que troca a orientação e o sinal do parâmetro. Os sete exercícios do
+apêndice oferecem caminhos para aprofundar o estudo.
 
-[**HTML interativo**](lugar_geometrico.html) · [**Vídeo MP4**](lugar_geometrico.mp4)
+## Materiais de estudo
 
-Baixe o HTML e abra-o em um navegador. O arquivo original é autocontido e inclui controle de velocidade, pausa, reinício, slider de t, tela cheia e modo de apresentação. A altura h no HTML equivale à altura a utilizada na nota de aula. O vídeo mostra a solução positiva, de t = −4 a t = 4, em 1920 × 1080 pixels, 24 fps, 12 segundos e sem áudio.
+| Arquivo | Conteúdo |
+| --- | --- |
+| [lugar_geometrico.pdf](lugar_geometrico.pdf) | Nota de aula com demonstrações, figuras e exercícios. |
+| [lugar_geometrico.tex](lugar_geometrico.tex) | Fonte LaTeX com figuras em TikZ. |
+| [one-note.pdf](one-note.pdf) | Anotações manuscritas. |
+| [lugar_geometrico.html](lugar_geometrico.html) | Exploração interativa da construção geométrica. |
+| [lugar_geometrico.mp4](lugar_geometrico.mp4) | Animação da solução positiva. |
+| [lugar_geometrico.py](lugar_geometrico.py) | Cálculos, verificações simbólicas e geração do HTML e MP4. |
 
-## Do vídeo para o caderno
+Baixe o HTML e abra-o em um navegador para utilizar pausa, reinício, velocidade,
+parâmetro e modo de apresentação. A altura h no HTML corresponde à altura a
+da nota. O MP4 mostra a solução positiva, de t = −4 a t = 4, sem áudio.
 
-A nota completa a derivação algébrica e apresenta as duas equações vetoriais, as trajetórias cartesianas e uma verificação das condições de equilateridade. Explicita também as correções relativas à variação do comprimento dos lados e à simetria dos parâmetros: a reflexão no eixo vertical troca a orientação e o sinal de t. Os sete exercícios do apêndice são material complementar à gravação.
+## Reprodução dos recursos
 
-Os capítulos em [youtube.txt](youtube.txt) foram confrontados com os tempos da transcrição automática disponível; não constituem uma nova conferência audiovisual da gravação. Não foi confirmada a origem da questão em provas ou simulados.
-
-## Materiais
-
-- [Nota de aula (PDF)](lugar_geometrico.pdf) e [fonte LaTeX](lugar_geometrico.tex).
-- [Manuscrito original (OneNote)](one-note.pdf).
-- [Título, descrição e capítulos](youtube.txt) e [tags](tags.txt).
-- [Módulo Python](lugar_geometrico.py): cálculos, verificações simbólicas, HTML e MP4.
-- [Gerador de capas](gerar_capas.py), independente do módulo matemático.
-
-## Reprodução computacional
-
-O módulo `lugar_geometrico.py` reúne a função de coordenadas para as duas orientações, 45 verificações simbólicas, a geração do HTML original e o renderizador do MP4:
+Na pasta do episódio, instale as dependências e execute a etapa desejada:
 
 ```bash
 python -m pip install sympy pillow
 python lugar_geometrico.py verificar
 python lugar_geometrico.py html
 python lugar_geometrico.py mp4
-# Ou execute as três etapas:
-python lugar_geometrico.py todos
 ```
 
-O FFmpeg (com libx264) deve estar instalado para gerar o vídeo; o Pillow utiliza a fonte DejaVu Sans/Serif. O gerador `gerar_capas.py` permanece separado. 
+O comando `python lugar_geometrico.py todos` reúne as três etapas. A geração do
+MP4 requer FFmpeg com libx264; o renderizador utiliza as fontes DejaVu Sans/Serif.
+Para recompilar o texto, execute duas vezes:
 
-As figuras da nota são produzidas em TikZ no próprio arquivo LaTeX. Compile duas vezes com pdfLaTeX para resolver as referências cruzadas.
+```bash
+pdflatex lugar_geometrico.tex
+pdflatex lugar_geometrico.tex
+```
 
-Em 31/12/2026, foram conferidos os três links bibliográficos do OpenStax, o vídeo publicado (20 min 48 s), o repositório e os perfis do autor: ORCID, Lattes (redirecionamento oficial), Google Scholar, ResearchGate, GitHub, LinkedIn, página acadêmica, canais do YouTube, Substack, Medium e X. O endereço de e-mail consta como verificado no ORCID; não foi enviada mensagem de teste. O SSRN respondeu com uma verificação de segurança da Cloudflare, que impediu a confirmação direta do perfil. O URL foi mantido por coincidir com o identificador já publicado pelo autor.
+## Materiais de publicação
 
-[Índice Think Math](../README.md) · [Canal educacional](https://www.youtube.com/@ozlsp12)
+Estão disponíveis o [título, a descrição e os capítulos](youtube.txt),
+as [tags](tags.txt), as capas para
+[YouTube](ThinkMath_EP02_YouTube.png) e
+[TikTok](ThinkMath_EP02_TikTok.png) e o
+[gerador das capas existentes](gerar_capas.py).
+
+[Voltar ao acervo Think Math](../README.md)

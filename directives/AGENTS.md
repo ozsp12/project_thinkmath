@@ -4,7 +4,12 @@
 
 Este repositório reúne as aulas e os materiais da playlist Think Math, de Osvaldo L. Santos-Pereira. Cada vídeo mostra uma exploração matemática na mesa digital, com raciocínio em voz alta, contas, desenhos e mudanças de direção.
 
-Leia [o fluxo editorial](docs/fluxo_editorial.md), o [README principal](README.md) e o README do episódio antes de trabalhar. As instruções atuais do autor prevalecem sobre estas convenções.
+Leia [o fluxo editorial](fluxo_editorial.md), o [README principal](../README.md) e o README do episódio antes de trabalhar. As instruções atuais do autor prevalecem sobre estas convenções.
+
+Este documento foi concentrado em directives/ por decisão do autor.
+Ao iniciar uma tarefa no repositório, carregue-o explicitamente: sua localização
+não implica descoberta automática de instruções para as pastas de episódios.
+Consulte também [a skill de produção](SKILL.md).
 
 ## Trabalho editorial
 
@@ -15,12 +20,13 @@ Leia [o fluxo editorial](docs/fluxo_editorial.md), o [README principal](README.m
 - Não presuma o conteúdo de conversas inacessíveis, fórmulas ausentes da transcrição, links, referências bibliográficas ou timestamps.
 - Quando faltarem tempos verificáveis, prepare a estrutura dos capítulos e registre a temporização como pendente.
 - Use o episódio 01 como referência visual para as notas. Preserve os dados confirmados do autor e o padrão de sua apresentação.
-- Prepare título, thumbnail em 16:9, descrição com capítulos e tags separadas por vírgulas. As tags devem ter até 500 caracteres, incluindo espaços e separadores.
+- Prepare título, thumbnails em 16:9 para YouTube e 3:4 para TikTok, descrição com capítulos e tags separadas por vírgulas. As tags devem ter até 500 caracteres, incluindo espaços e separadores.
 - Registre nos arquivos do episódio as decisões necessárias para retomar o trabalho em outra conversa.
 
 ## Arquivos e manutenção
 
 - Mantenha uma pasta EPNN/ por episódio, com letras maiúsculas e sem underscore (EP01/, EP02/ etc.) e ideias ainda não definidas em backlog/.
+- Reserve backlog/ ao planejamento e directives/ às instruções de produção. O índice público deve apresentar somente materiais disponíveis.
 - Mantenha no README principal a descrição da playlist e uma lista de episódios com descrição breve, vídeo e PDF. Coloque a descrição extensa de cada vídeo na pasta correspondente.
 - Preserve nomes e links já publicados. Use nomes estáveis, com revisões no Git, sem duplicar PDFs ou fontes por número de versão.
 - Acrescente bibliografia e figuras externas apenas quando necessárias. Não versione arquivos temporários de compilação.

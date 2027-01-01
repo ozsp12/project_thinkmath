@@ -1,32 +1,40 @@
-# ThinkMath · EP 01 · Dez bolinhas e o maior produto
+# EP 01 · Dez bolinhas e o maior produto
 
-[**Ler a aula em PDF**](soma_10.pdf) · [Fonte LaTeX](soma_10.tex) · [Título, descrição e capítulos](youtube.txt)
+[**Ler a aula em PDF**](soma_10.pdf) ·
+[Assistir ao vídeo](https://www.youtube.com/watch?v=CDfcbb9azDc)
 
-![Como pensa um matemático? Dez bolinhas divididas em grupos de quatro e seis.](ThinkMath_EP01_YouTube.jpg)
+A aula parte de x + y = 10 para investigar como o domínio e a ordem das
+parcelas alteram a contagem de soluções. A representação por bolinhas e
+separadores conduz à contagem de pares e trincas; a disposição das soluções
+permite explorar figuras geométricas e matrizes.
 
-Por que uma conta dá 45, outra dá nove e uma terceira dá cinco? O que muda é a escolha que cada conta descreve. O episódio parte de uma equação diofantina e acompanha as perguntas que surgem quando desenhamos as soluções de x + y = 10.
+A pergunta sobre o maior produto conecta a exploração à função quadrática
+e à desigualdade entre as médias aritmética e geométrica. A nota desenvolve
+generalizações e inclui uma discussão complementar sobre simetrias e contagem.
+Conhecimentos de álgebra elementar são suficientes para iniciar a leitura;
+os trechos sobre derivadas e matrizes podem ser retomados separadamente.
 
-## Do vídeo para o caderno
+## Materiais de estudo
 
-A nota reúne os argumentos por tema. Os tempos indicam onde cada discussão começa no vídeo. As páginas são as do PDF.
+| Arquivo | Conteúdo |
+| --- | --- |
+| [soma_10.pdf](soma_10.pdf) | Nota de aula com demonstrações e figuras. |
+| [soma_10.tex](soma_10.tex) | Fonte LaTeX, incluindo as ilustrações em TikZ. |
+| [one-note.pdf](one-note.pdf) | Anotações manuscritas que acompanham a exploração. |
 
-| Vídeo | Páginas | Discussão |
-| --- | --- | --- |
-| 00:00 | 3 | Domínio, contagem e a tentativa que dá 45. |
-| 06:12 | 4–5 | Três grupos, 36 listas e oito trincas sem permutações. |
-| 07:33 | 5–6 | Ocupações, partículas idênticas e spin. |
-| 08:45 | 3, 8 | Reflexão, função piso e simetria dos cortes. |
-| 09:35 | 4, 6 | O desenho dos pares, a área dos triângulos e as 36 casas. |
-| 13:44 | 7 | Matriz indicadora e matriz dos produtos. |
-| 16:20 | 8–9 | Máximo do produto, diferenças sucessivas e derivada. |
-| 20:00 | 9 | Estoque, custo linear e produto quadrático. |
-| 21:38 | 9–10 | Prova da desigualdade das médias e generalização. |
-| 24:52 | 10–11 | Novas perguntas sobre o domínio e a divisão em grupos. |
+Para recompilar a nota, execute duas vezes, nesta pasta:
 
-As páginas 10 e 11 desenvolvem o problema do produto máximo inteiro e mostram o que muda ao admitir números complexos. A seção 11, nas páginas 11 e 12, oferece uma leitura opcional sobre o lema de Burnside e os autovalores das matrizes.
+```bash
+pdflatex soma_10.tex
+pdflatex soma_10.tex
+```
 
-A nota tem 12 páginas, com capa e figuras em TikZ, uma tabela dos pares ordenados com arranjos triangulares e divisórias, matrizes redesenhadas e uma página de identificação e links do autor.
+## Materiais de publicação
 
-O arquivo LaTeX inclui as figuras em TikZ. Compile duas vezes com pdfLaTeX para resolver as referências de página.
+O [texto do vídeo](youtube.txt) contém o título, a descrição e os capítulos.
+As imagens estão disponíveis nos formatos de
+[thumbnail do YouTube](ThinkMath_EP01_YouTube.jpg),
+[imagem quadrada](ThinkMath_EP01_1080x1080.png) e
+[imagem para LinkedIn](ThinkMath_EP01_LinkedIn.png).
 
-[Índice ThinkMath](../README.md) · [Sete problemas de desigualdades](../backlog/sete_desigualdades/) · [Canal educacional](https://www.youtube.com/@ozlsp12)
+[Voltar ao acervo Think Math](../README.md)

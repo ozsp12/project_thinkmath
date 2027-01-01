@@ -1,0 +1,14 @@
+interface:
+  display_name: Interactive Academic Presentations
+  short_description: Apresentações científicas HTML, animadas e interativas
+  default_prompt: Use $interactive-academic-presentations para criar uma apresentação
+    interativa para o Think Physics, Think Math ou Research.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

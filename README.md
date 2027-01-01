@@ -1,34 +1,57 @@
-# Think Math · Raciocínio Matemático
+# Think Math · Raciocínio matemático
 
-[Assistir à playlist no YouTube](https://www.youtube.com/playlist?list=PLWJNRPiQ7gX4)
+Think Math reúne notas de aula e recursos para estudar matemática a partir
+de problemas. As exposições articulam exemplos, representações geométricas,
+conjecturas e demonstrações, tornando explícitas as escolhas que orientam
+a resolução e as hipóteses que permitem generalizar um resultado.
 
-Como se aprende a pensar como um matemático? Na série **Think Math**, abro o caderno e exploro uma pergunta sem um roteiro fechado. Mostro como escolho os primeiros exemplos, o que faço quando uma tentativa falha e como procuro um contraexemplo antes de tentar demonstrar uma conjectura.
+O acervo acompanha a série de vídeos de Osvaldo L. Santos-Pereira. As notas
+organizam os argumentos para leitura independente e oferecem desenvolvimentos
+complementares. Cada pasta reúne o texto em PDF, as fontes LaTeX e os recursos
+visuais ou computacionais disponíveis para a respectiva aula.
 
-Uma parte importante desse exercício começa depois de encontrar a resposta. O que muda se retirarmos uma hipótese? Será que um desenho explica a fórmula? Até onde podemos generalizar o argumento? São essas perguntas que nos levam de uma área da matemática a outra.
+## Aulas e recursos
 
-Este repositório reúne as notas de aula da playlist. A partir dos rascunhos e da transcrição de cada vídeo, organizo as ideias, completo as demonstrações e desenvolvo algumas das questões que ficaram em aberto durante a gravação.
+### EP 01 · Dez bolinhas e o maior produto
 
-A proposta é lúdica e reflexiva: acompanhar contas, desenhos, tentativas e mudanças de direção, prestando atenção às escolhas que fazemos ao raciocinar.
+A equação x + y = 10 conduz à contagem de soluções inteiras, à distinção entre
+pares ordenados e não ordenados e à maximização do produto. A aula conecta
+combinatória, geometria e a desigualdade entre as médias aritmética e geométrica.
 
-## Como cada aula é construída
+[**Ler a aula em PDF**](EP01/soma_10.pdf) ·
+[Assistir ao vídeo](https://www.youtube.com/watch?v=CDfcbb9azDc) ·
+[Materiais e fontes](EP01/)
 
-Discutimos uma pergunta e preparamos uma pauta flexível. A exploração acontece durante a gravação na mesa digital. Depois, a transcrição e os registros do vídeo dão origem à nota de aula em PDF, com demonstrações verificadas, figuras e possíveis ampliações. Cada episódio recebe também título, thumbnail, descrição com capítulos e tags.
+### EP 02 · O lugar geométrico de um vértice de triângulo equilátero
 
-O [fluxo editorial](docs/fluxo_editorial.md) registra as etapas e os materiais de cada episódio.
+Com um vértice fixo e outro percorrendo uma reta, investigamos a trajetória do
+terceiro vértice. Coordenadas, igualdade dos lados e produto escalar permitem
+examinar as duas orientações do triângulo e a simetria entre as soluções.
 
-## Episódios
+[**Ler a aula em PDF**](EP02/lugar_geometrico.pdf) ·
+[Assistir ao vídeo](https://www.youtube.com/watch?v=A5f-bZd4HKk) ·
+[Exploração interativa](EP02/lugar_geometrico.html) ·
+[Materiais e fontes](EP02/)
 
-- **EP 01 · Equações diofantinas, combinatória e geometria** — Com dez bolinhas e um separador, contamos os pares de inteiros positivos que somam 10 e investigamos qual deles tem o maior produto.  
-  [Assistir no YouTube](https://www.youtube.com/watch?v=CDfcbb9azDc) · [Nota de aula em PDF](EP01/soma_10.pdf) · [LaTeX](EP01/soma_10.tex) · [Material do episódio](EP01/)
+## Como estudar o material
 
-- **EP 02 · Triângulo equilátero: qual é o lugar geométrico de C?** — Investigamos a trajetória do terceiro vértice usando coordenadas, igualdade dos lados e produto escalar.  
-  [Assistir no YouTube](https://www.youtube.com/watch?v=A5f-bZd4HKk) · [Nota de aula em PDF](EP02/lugar_geometrico.pdf) · [LaTeX](EP02/lugar_geometrico.tex) · [Material do episódio](EP02/) · [Animação interativa (HTML)](EP02/lugar_geometrico.html) · [MP4](EP02/lugar_geometrico.mp4)
+Os PDFs são o ponto de entrada para a leitura. Os vídeos acompanham a exploração
+dos problemas, e as notas permitem retomar as definições e demonstrações com
+mais detalhe. Os pré-requisitos e as instruções de reprodução estão nas pastas
+das aulas.
 
-## Ideias para próximos episódios
-
-- [Sete problemas de desigualdades](backlog/sete_desigualdades/) — Quando vale a pena tornar as variáveis iguais?
+Para utilizar o recurso interativo, baixe o arquivo HTML do episódio 02 e abra-o
+em um navegador. O GitHub exibe seu código-fonte; a interação ocorre no arquivo
+aberto localmente. As fontes LaTeX e os módulos Python ficam disponíveis junto
+aos textos para consulta e reprodução.
 
 ## Sobre o autor
+
+Osvaldo L. Santos-Pereira é doutor em Física pela Universidade Federal do Rio
+de Janeiro (UFRJ).
+
+<details>
+<summary>Contato e perfis acadêmicos</summary>
 
 **Dr. Osvaldo L. Santos-Pereira**<br>
 <a href="mailto:olsp@if.ufrj.br">✉</a> **E-mail:** [olsp@if.ufrj.br](mailto:olsp@if.ufrj.br)<br>
@@ -45,3 +68,8 @@ O [fluxo editorial](docs/fluxo_editorial.md) registra as etapas e os materiais d
 <a href="https://www.youtube.com/@olsp1982"><img src="https://cdn.simpleicons.org/youtube/FF0000" height="22" alt="YouTube" align="absmiddle"></a> **YouTube (Pesquisa):** [https://www.youtube.com/@olsp1982](https://www.youtube.com/@olsp1982)<br>
 <a href="https://x.com/ozsp12"><img src="https://cdn.simpleicons.org/x/888888" height="22" alt="X" align="absmiddle"></a> **X:** [https://x.com/ozsp12](https://x.com/ozsp12)<br>
 **SSRN:** [Página do autor](https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=7403100)
+
+</details>
+
+[Canal educacional](https://www.youtube.com/@ozlsp12) ·
+[Documentação editorial](directives/README.md)

@@ -52,7 +52,7 @@ Compilar o PDF, resolver referências internas e inspecionar visualmente o resul
 | Material | Diretriz |
 | --- | --- |
 | Título | Apresentar a pergunta ou o tema real do episódio, incluindo Think Math e a identificação do episódio quando adequado. |
-| Thumbnail | Composição legível em 16:9, coerente com a identidade da série e com a ideia matemática explorada; texto curto. |
+| Thumbnail | Composições legíveis em 16:9 para YouTube e 3:4 para TikTok, coerente com a identidade da série e com a ideia matemática explorada; texto curto. |
 | Descrição | Explicar o percurso do episódio e incluir links confirmados para o vídeo, a aula e outros materiais pertinentes. |
 | Capítulos | Marcar as transições reais com timestamps extraídos da transcrição temporizada ou conferidos na gravação, em ordem cronológica. |
 | Tags | Entregar em uma linha, separadas por vírgulas, com até 500 caracteres, incluindo espaços e separadores; usar termos pertinentes ao conteúdo. |
@@ -63,13 +63,20 @@ Conferir a correspondência entre texto, título, thumbnail e conteúdo matemát
 
 ## Organização do repositório
 
+O README principal é uma apresentação acadêmica do acervo para leitores.
+Não incluir pautas futuras, listas de pendências ou relatórios de operação.
+Reservar backlog/ a ideias em desenvolvimento e directives/ à produção.
+Nos episódios, priorizar o PDF, o vídeo e os recursos de estudo; explicar
+pré-requisitos e reprodução de maneira breve. Manter registros de verificações
+operacionais na documentação editorial.
+
 Manter a estrutura existente, com uma pasta por episódio: EP01/, EP02/ e assim por diante. Ideias sem episódio definido permanecem em backlog/. Uma ideia do backlog pode originar mais de uma aula; ela só recebe número quando houver definição do episódio.
 
 | Arquivo ou pasta | Função |
 | --- | --- |
-| README.md | Apresentação da playlist, episódios em lista com descrição breve e links, ideias futuras e perfil do autor. |
-| AGENTS.md | Orientações para assistentes que trabalham no repositório. |
-| docs/fluxo_editorial.md | Procedimento de produção e critérios editoriais. |
+| README.md | Apresentação da playlist, aulas disponíveis com descrição breve e links, orientação de leitura e perfil do autor. |
+| directives/AGENTS.md | Orientações para assistentes que trabalham no repositório. |
+| directives/fluxo_editorial.md | Procedimento de produção e critérios editoriais. |
 | EPNN/README.md | Apresentação da aula e links para vídeo, PDF, fontes e materiais complementares. |
 | EPNN/nome_do_tema.pdf | Aula pronta para leitura. |
 | EPNN/nome_do_tema.tex | Fonte principal da aula. |
